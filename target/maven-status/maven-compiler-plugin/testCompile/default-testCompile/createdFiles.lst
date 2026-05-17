@@ -8,6 +8,8 @@ com/taxcalc/service/TaxCalculatorServiceTest.class
 com/taxcalc/service/TaxReportServiceTest.class
 com/taxcalc/controller/IncomeDialogControllerTest.class
 com/taxcalc/service/FopValidatorServiceTest.class
+com/taxcalc/ui/PayerDialogUITest.class
+com/taxcalc/ui/IncomeDialogUITest.class
 com/taxcalc/model/SalaryIncomeTest.class
 com/taxcalc/controller/MainControllerLogicTest.class
 com/taxcalc/repository/TaxPayerRepositoryImplTest.class
@@ -18,6 +20,7 @@ com/taxcalc/service/ServiceCoverageTest.class
 com/taxcalc/util/IncomeTypeMapperTest.class
 com/taxcalc/util/EmailServiceTest.class
 com/taxcalc/repository/RepositoryEdgeCasesTest.class
+com/taxcalc/ui/MainViewUITest.class
 com/taxcalc/model/TaxPayerTest.class
 com/taxcalc/service/TaxPayerServiceEdgeCasesTest.class
 com/taxcalc/repository/TestDatabaseConfig.class

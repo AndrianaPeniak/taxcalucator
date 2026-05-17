@@ -1,16 +1,14 @@
 /* ═══════════════════════════════════════════════════════════════
-   TaxCalculator — JavaFX stylesheet  (пастельна тема)
+   TaxCalculator — JavaFX stylesheet
    ═══════════════════════════════════════════════════════════════ */
 
-/* Montserrat потрібно мати встановленим або підключити через @font-face.
-   Якщо шрифт не знайдено — JavaFX автоматично підбере системний sans-serif. */
 .root {
     -fx-font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
     -fx-font-size: 13px;
     -fx-background-color: #f0f6f9;
 }
 
-/* ── Шапка ── */
+/* Шапка */
 .header-bar {
     -fx-background-color: #b2d8f0;
 }
@@ -20,21 +18,21 @@
     -fx-font-weight: bold;
 }
 
-/* ── Бокова панель ── */
+/* Бокова панель */
 .side-panel {
     -fx-background-color: #f7fbfe;
     -fx-border-color: #cce4f5;
     -fx-border-width: 0 1 0 0;
 }
 
-/* ── Заголовки секцій ── */
+/* Заголовки секцій */
 .section-title {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-text-fill: #2c5f7a;
 }
 
-/* ── Кнопки — загальні ── */
+/* Кнопки — загальні  */
 .button {
     -fx-font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
     -fx-font-size: 12px;
@@ -43,7 +41,7 @@
     -fx-padding: 6 16 6 16;
 }
 
-/* ── Синя (primary) ── */
+/* Синя */
 .btn-primary {
     -fx-background-color: #a8d8f0;
     -fx-text-fill: #1a4f6e;
@@ -61,7 +59,7 @@
     -fx-background-color: #6ab8e4;
 }
 
-/* ── Сіра (secondary) ── */
+/* Сіра */
 .btn-secondary {
     -fx-background-color: #d6e8f0;
     -fx-text-fill: #3a5f70;
@@ -79,7 +77,7 @@
     -fx-background-color: #aaccd8;
 }
 
-/* ── Червона (danger) ── */
+/* Червона */
 .btn-danger {
     -fx-background-color: #f5b8b8;
     -fx-text-fill: #7a2020;
@@ -97,7 +95,7 @@
     -fx-background-color: #e87878;
 }
 
-/* ── Зелена (success) ── */
+/* Зелена  */
 .btn-success {
     -fx-background-color: #b2e4c0;
     -fx-text-fill: #1e5c30;
@@ -115,7 +113,7 @@
     -fx-background-color: #70cc90;
 }
 
-/* ── Таблиця ── */
+/* Таблиця */
 .table-view {
     -fx-background-color: #fafefe;
     -fx-border-color: #cce4f5;
@@ -144,7 +142,7 @@
     -fx-fill: #1a3f55;
 }
 
-/* ── Підсумкова панель ── */
+/* Підсумкова панель */
 .summary-box {
     -fx-background-color: #f7fbfe;
     -fx-border-color: #b8d8ee;
@@ -172,7 +170,7 @@
     -fx-min-width: 120px;
 }
 
-/* ── Панель фільтра ── */
+/* Панель фільтра */
 .filter-pane {
     -fx-background-color: #f0f8fc;
     -fx-border-color: #c0dced;
@@ -180,7 +178,7 @@
     -fx-background-radius: 8;
 }
 
-/* ── Текстові поля ── */
+/* Текстові поля */
 .text-field, .combo-box, .date-picker .text-field {
     -fx-background-radius: 10;
     -fx-border-color: #a8cfe0;
@@ -193,7 +191,7 @@
     -fx-background-color: #eaf6fc;
 }
 
-/* ── ListView ── */
+/* ListView */
 .list-view {
     -fx-background-color: #f7fbfe;
     -fx-border-color: #c0dced;
@@ -215,7 +213,7 @@
     -fx-background-color: #d0edf8;
 }
 
-/* ── Spinner ── */
+/* Spinner */
 .spinner {
     -fx-background-radius: 10;
     -fx-border-radius: 10;
@@ -225,18 +223,18 @@
     -fx-background-radius: 10 0 0 10;
 }
 
-/* ── Separator ── */
+/* Separator */
 .separator .line {
     -fx-border-color: #c8e4f2;
     -fx-border-width: 1;
 }
 
-/* ── Label загальний ── */
+/* Label загальний */
 .label {
     -fx-font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
 }
 
-/* ── TitledPane ── */
+/* TitledPane */
 .titled-pane > .title {
     -fx-background-color: #d8eef9;
     -fx-text-fill: #2c5f7a;
@@ -251,7 +249,7 @@
     -fx-background-color: #f0f8fc;
 }
 
-/* ── CheckBox ── */
+/* CheckBox */
 .check-box .box {
     -fx-background-color: #f0f8fc;
     -fx-border-color: #90c8e0;
@@ -265,7 +263,7 @@
     -fx-background-color: white;
 }
 
-/* ── ComboBox список ── */
+/* ComboBox список */
 .combo-box-popup .list-view {
     -fx-background-color: #f5fbfe;
     -fx-border-color: #90c8e0;
@@ -275,7 +273,7 @@
     -fx-text-fill: #1a4060;
 }
 
-/* ── ScrollBar ── */
+/* ScrollBar */
 .scroll-bar {
     -fx-background-color: #e8f4f9;
 }

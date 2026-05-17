@@ -17,6 +17,9 @@
 /Users/andy/Downloads/taxcal-fixed 3/src/test/java/com/taxcalc/service/TaxPayerServiceEdgeCasesTest.java
 /Users/andy/Downloads/taxcal-fixed 3/src/test/java/com/taxcalc/service/TaxPayerServiceTest.java
 /Users/andy/Downloads/taxcal-fixed 3/src/test/java/com/taxcalc/service/TaxReportServiceTest.java
+/Users/andy/Downloads/taxcal-fixed 3/src/test/java/com/taxcalc/ui/IncomeDialogUiTest.java
+/Users/andy/Downloads/taxcal-fixed 3/src/test/java/com/taxcalc/ui/MainViewUiTest.java
+/Users/andy/Downloads/taxcal-fixed 3/src/test/java/com/taxcalc/ui/PayerDialogUiTest.java
 /Users/andy/Downloads/taxcal-fixed 3/src/test/java/com/taxcalc/util/EmailServiceTest.java
 /Users/andy/Downloads/taxcal-fixed 3/src/test/java/com/taxcalc/util/IncomeTypeMapperEdgeCasesTest.java
 /Users/andy/Downloads/taxcal-fixed 3/src/test/java/com/taxcalc/util/IncomeTypeMapperTest.java

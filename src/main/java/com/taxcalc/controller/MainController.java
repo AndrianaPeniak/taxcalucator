@@ -331,4 +331,8 @@ public class MainController {
                 .filter(b -> b == ButtonType.YES)
                 .isPresent();
     }
+
+//    void setServiceForTest(TaxPayerService svc) {
+//        this.service = svc;
+//    }
 }

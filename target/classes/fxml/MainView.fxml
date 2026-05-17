@@ -8,7 +8,7 @@
             fx:controller="com.taxcalc.controller.MainController"
             stylesheets="@../css/styles.css">
 
-    <!-- ── Верхня панель ── -->
+    <!-- Верхня панель -->
     <top>
         <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="10">
             <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
@@ -16,7 +16,7 @@
         </HBox>
     </top>
 
-    <!-- ── Ліва панель: список платників ── -->
+    <!-- Ліва панель: список платників -->
     <left>
         <VBox styleClass="side-panel" prefWidth="260" spacing="8">
             <padding><Insets top="16" right="12" bottom="16" left="12"/></padding>
@@ -30,7 +30,7 @@
         </VBox>
     </left>
 
-    <!-- ── Центр: таблиця та підсумки ── -->
+    <!-- Центр: таблиця та підсумки -->
     <center>
         <VBox spacing="10">
             <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
