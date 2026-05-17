@@ -1,0 +1,139 @@
+/* ═══════════════════════════════════════════════════════════════
+   TaxCalculator — JavaFX stylesheet
+   ═══════════════════════════════════════════════════════════════ */
+
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f9;
+}
+
+/* ── Шапка ── */
+.header-bar {
+    -fx-background-color: #1a3a5c;
+}
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+/* ── Бокова панель ── */
+.side-panel {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dde3ea;
+    -fx-border-width: 0 1 0 0;
+}
+
+/* ── Заголовки секцій ── */
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a3a5c;
+}
+
+/* ── Кнопки ── */
+.btn-primary {
+    -fx-background-color: #1565c0;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+.btn-primary:hover { -fx-background-color: #1976d2; }
+
+.btn-secondary {
+    -fx-background-color: #546e7a;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+.btn-secondary:hover { -fx-background-color: #607d8b; }
+
+.btn-danger {
+    -fx-background-color: #c62828;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+.btn-danger:hover { -fx-background-color: #e53935; }
+
+.btn-success {
+    -fx-background-color: #2e7d32;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+.btn-success:hover { -fx-background-color: #388e3c; }
+
+/* ── Таблиця ── */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #dde3ea;
+    -fx-border-radius: 5;
+}
+.table-view .column-header {
+    -fx-background-color: #e3eaf3;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a3a5c;
+}
+.table-row-cell:selected {
+    -fx-background-color: #bbdefb;
+    -fx-text-fill: #0d2137;
+}
+
+/* ── Підсумкова панель ── */
+.summary-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dde3ea;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.summary-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #455a64;
+}
+.summary-value {
+    -fx-text-fill: #37474f;
+    -fx-min-width: 120px;
+}
+.summary-value-bold {
+    -fx-text-fill: #c62828;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-min-width: 120px;
+}
+.summary-value-green {
+    -fx-text-fill: #2e7d32;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-min-width: 120px;
+}
+
+/* ── Панель фільтра ── */
+.filter-pane {
+    -fx-background-color: #f9fbfc;
+    -fx-border-color: #cfd8dc;
+    -fx-border-radius: 5;
+}
+
+/* ── Текстові поля ── */
+.text-field, .combo-box, .date-picker .text-field {
+    -fx-background-radius: 4;
+    -fx-border-color: #b0bec5;
+    -fx-border-radius: 4;
+    -fx-padding: 4 8 4 8;
+}
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #1565c0;
+}
+
+/* ── ListView ── */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #dde3ea;
+    -fx-border-radius: 4;
+}
+.list-cell:selected {
+    -fx-background-color: #1565c0;
+    -fx-text-fill: white;
+}

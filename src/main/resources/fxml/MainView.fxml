@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.taxcalc.controller.MainController"
+            stylesheets="@../css/styles.css">
+
+    <!-- ── Верхня панель ── -->
+    <top>
+        <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="10">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label text="🇺🇦 Калькулятор податків фізичної особи" styleClass="header-title"/>
+        </HBox>
+    </top>
+
+    <!-- ── Ліва панель: список платників ── -->
+    <left>
+        <VBox styleClass="side-panel" prefWidth="260" spacing="8">
+            <padding><Insets top="16" right="12" bottom="16" left="12"/></padding>
+            <Label text="Платники податків" styleClass="section-title"/>
+            <ListView fx:id="payerListView" VBox.vgrow="ALWAYS"/>
+            <HBox spacing="6">
+                <Button text="+ Додати"   onAction="#onAddPayer"    styleClass="btn-primary"   HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="✎ Змінити" onAction="#onEditPayer"   styleClass="btn-secondary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="✕ Видалити" onAction="#onDeletePayer" styleClass="btn-danger"    HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- ── Центр: таблиця та підсумки ── -->
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+            <!-- Заголовок + кнопки доходів -->
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Доходи та податки" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Дохід"     onAction="#onAddIncome"    styleClass="btn-primary"/>
+                <Button text="✕ Дохід"     onAction="#onDeleteIncome" styleClass="btn-danger"/>
+                <Button text="▶ Розрахувати" onAction="#onCalculate"  styleClass="btn-success"/>
+            </HBox>
+
+            <!-- Таблиця -->
+            <TableView fx:id="taxTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colType"       text="Тип доходу"     prefWidth="260"/>
+                    <TableColumn fx:id="colAmount"     text="Сума доходу"    prefWidth="120"/>
+                    <TableColumn fx:id="colIncomeTax"  text="ПДФО (грн)"     prefWidth="110"/>
+                    <TableColumn fx:id="colMilitaryTax" text="ВЗ (грн)"       prefWidth="110"/>
+                    <TableColumn fx:id="colTotal"      text="Всього податків" prefWidth="130"/>
+                </columns>
+                <placeholder><Label text="Оберіть платника та додайте доходи"/></placeholder>
+            </TableView>
+
+            <!-- Підсумкові мітки -->
+            <GridPane styleClass="summary-box" hgap="20" vgap="4">
+                <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+                <Label text="ПДФО разом:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="summary-label"/>
+                <Label fx:id="lblTotalIncomeTax" text="—" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="summary-value"/>
+                <Label text="Військовий збір:" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="summary-label"/>
+                <Label fx:id="lblTotalMilitary" text="—" GridPane.columnIndex="3" GridPane.rowIndex="0" styleClass="summary-value"/>
+                <Label text="Всього податків:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="summary-label"/>
+                <Label fx:id="lblGrandTotal" text="—" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="summary-value-bold"/>
+                <Label text="Чистий дохід:" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="summary-label"/>
+                <Label fx:id="lblNetIncome" text="—" GridPane.columnIndex="3" GridPane.rowIndex="1" styleClass="summary-value-green"/>
+            </GridPane>
+
+            <!-- Панель фільтрації -->
+            <TitledPane text="Пошук та фільтрація" expanded="false" styleClass="filter-pane">
+                <GridPane hgap="10" vgap="8">
+                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                    <Label text="Тип доходу (ключове слово):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="tfTypeKeyword" promptText="напр. Зарплата" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="180"/>
+
+                    <Label text="Мін. податок (грн):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="tfMinTax" promptText="0" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="100"/>
+
+                    <Label text="Макс. податок (грн):" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <TextField fx:id="tfMaxTax" promptText="999999" GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="100"/>
+
+                    <Label text="Сортування:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <ComboBox fx:id="cbSortOrder" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <HBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="4">
+                        <Button text="Застосувати" onAction="#onApplyFilter" styleClass="btn-primary"/>
+                        <Button text="Скинути" onAction="#onResetFilter" styleClass="btn-secondary"/>
+                    </HBox>
+                </GridPane>
+            </TitledPane>
+
+        </VBox>
+    </center>
+</BorderPane>

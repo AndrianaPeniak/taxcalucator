@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.taxcalc.controller.IncomeDialogController"
+      spacing="12" prefWidth="460"
+      stylesheets="@../css/styles.css">
+    <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+
+    <Label text="Додати / редагувати дохід" styleClass="section-title"/>
+    <Separator/>
+
+    <GridPane hgap="12" vgap="10">
+        <Label text="Тип доходу:"    GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="cbIncomeType" prefWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Сума (грн):"    GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="tfAmount"  promptText="0.00" prefWidth="160"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Дата:"          GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <DatePicker fx:id="dpDate"   prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Опис:"          GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="tfDescription" promptText="Необов'язково" prefWidth="280"
+                   GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+
+    <!-- Специфічні поля -->
+    <GridPane fx:id="paneSpecific" hgap="12" vgap="8">
+        <padding><Insets top="6" bottom="0"/></padding>
+
+        <CheckBox fx:id="cbPrimaryEmployment" text="Основне місце роботи"
+                  GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.columnSpan="2"/>
+
+        <Label text="Ступінь споріднення:" GridPane.columnIndex="0" GridPane.rowIndex="1" managed="${cbDonorRelation.visible}"/>
+        <ComboBox fx:id="cbDonorRelation" prefWidth="220"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <CheckBox fx:id="cbFromRelative" text="Від родича 1-го ступеня споріднення"
+                  GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2"/>
+
+        <Label text="КВЕД:" GridPane.columnIndex="0" GridPane.rowIndex="3" managed="${tfKvedCode.visible}"/>
+        <TextField fx:id="tfKvedCode" promptText="напр. 62.01" prefWidth="120"
+                   GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Тип майна:" GridPane.columnIndex="0" GridPane.rowIndex="4" managed="${cbPropertyType.visible}"/>
+        <ComboBox fx:id="cbPropertyType" prefWidth="180"
+                  GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="№ продажу (цього р.):" GridPane.columnIndex="0" GridPane.rowIndex="5" managed="${spSaleNumber.visible}"/>
+        <Spinner fx:id="spSaleNumber" prefWidth="80"
+                 GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label fx:id="lblVehicleYear" text="Рік випуску авто:"
+               GridPane.columnIndex="0" GridPane.rowIndex="6"
+               managed="${spVehicleYear.visible}"/>
+        <Spinner fx:id="spVehicleYear" prefWidth="100"
+                 GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+        <Label text="Об'єм двигуна (см³):" GridPane.columnIndex="0" GridPane.rowIndex="7" managed="${spEngineVolume.visible}"/>
+        <Spinner fx:id="spEngineVolume" prefWidth="100"
+                 GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+    </GridPane>
+
+    <Separator/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Зберегти"  onAction="#onSave"   styleClass="btn-primary" defaultButton="true"/>
+        <Button text="Скасувати" onAction="#onCancel" styleClass="btn-secondary" cancelButton="true"/>
+    </HBox>
+</VBox>

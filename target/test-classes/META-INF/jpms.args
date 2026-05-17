@@ -1,0 +1,4 @@
+--patch-module
+com.taxcalc=_
+--add-reads
+com.taxcalc=ALL-UNNAMED
