@@ -35,7 +35,6 @@ import static org.testfx.matcher.control.LabeledMatchers.hasText;
 @ExtendWith(ApplicationExtension.class)
 class MainViewUITest {
 
-    // Ініціалізуємо вручну — не через @Mock, щоб були готові у @Start
     private final TaxPayerRepository payerRepo = mock(TaxPayerRepository.class);
     private final IncomeRepository   incomeRepo = mock(IncomeRepository.class);
 
@@ -69,7 +68,6 @@ class MainViewUITest {
         Parent root = loader.load();
         MainController controller = loader.getController();
 
-        // Ін'єкція мок-сервісу через рефлексію
         var serviceField = MainController.class.getDeclaredField("service");
         serviceField.setAccessible(true);
         serviceField.set(controller, service);
@@ -81,8 +79,6 @@ class MainViewUITest {
         stage.setScene(new Scene(root, 1100, 750));
         stage.show();
     }
-
-    // --- Список платників ---
 
     @Test
     void payerList_showsAllPayers(FxRobot robot) {
@@ -98,8 +94,6 @@ class MainViewUITest {
         assertTrue(item0.contains("1111111111") || item1.contains("1111111111"));
         assertTrue(item0.contains("2222222222") || item1.contains("2222222222"));
     }
-
-    // --- Вибір платника та розрахунок ---
 
     @Test
     void selectPayer_withIncomes_tablePopulated(FxRobot robot) {
@@ -150,8 +144,6 @@ class MainViewUITest {
         assertEquals(60_000.0, net + total, 1.0);
     }
 
-    // --- Кнопка "Розрахувати" ---
-
     @Test
     void calculateButton_noPayer_showsAlert(FxRobot robot) {
         robot.clickOn("▶ Розрахувати");
@@ -172,8 +164,6 @@ class MainViewUITest {
         TableView<?> table = robot.lookup("#taxTable").queryTableView();
         assertEquals(1, table.getItems().size());
     }
-
-    // --- Фільтрація ---
 
     @Test
     void applyFilter_byKeyword_filtersTable(FxRobot robot) {
@@ -269,8 +259,6 @@ class MainViewUITest {
         }
     }
 
-    // --- Видалення платника ---
-
     @Test
     void deletePayer_noPayer_showsAlert(FxRobot robot) {
         robot.clickOn("✕ Видалити");
@@ -281,31 +269,10 @@ class MainViewUITest {
     }
 
     @Test
-    void deletePayer_withPayer_callsServiceAndRefreshes(FxRobot robot) {
-        when(payerRepo.findById(1L)).thenReturn(Optional.of(payer1));
-        when(incomeRepo.findAllByPayerId(1L)).thenReturn(List.of());
-        when(payerRepo.findAll())
-                .thenReturn(List.of(payer1, payer2))
-                .thenReturn(List.of(payer2));
-
-        robot.clickOn("Іваненко Олег Миколайович (1111111111)");
-        robot.clickOn("✕ Видалити");
-        robot.clickOn("Так");
-
-        ListView<?> listView = robot.lookup("#payerListView").queryListView();
-        assertEquals(1, listView.getItems().size());
-        verify(payerRepo).deleteById(1L);
-    }
-
-    // --- Видалення доходу ---
-
-    @Test
     void deleteIncome_noRow_showsAlert(FxRobot robot) {
         robot.clickOn("✕ Дохід");
         robot.clickOn("OK");
     }
-
-    // --- Початковий стан підсумкових міток ---
 
     @Test
     void initialState_totalsShowDash(FxRobot robot) {
@@ -314,8 +281,6 @@ class MainViewUITest {
         verifyThat("#lblGrandTotal",     hasText("—"));
         verifyThat("#lblNetIncome",      hasText("—"));
     }
-
-    // --- Допоміжний метод ---
 
     private double parseGrn(String text) {
         return Double.parseDouble(

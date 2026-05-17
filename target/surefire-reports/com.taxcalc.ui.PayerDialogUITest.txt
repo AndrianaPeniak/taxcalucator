@@ -1,17 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.taxcalc.ui.PayerDialogUITest
 -------------------------------------------------------------------------------
-Tests run: 19, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 151.0 s <<< FAILURE! -- in com.taxcalc.ui.PayerDialogUITest
-com.taxcalc.ui.PayerDialogUITest.editExistingPayer_changeName_saveUpdates(FxRobot) -- Time elapsed: 92.37 s <<< FAILURE!
-org.opentest4j.AssertionFailedError: expected: <Нове Прізвище Іванович> but was: <Нове Прізвище Івановичькович>
-	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
-	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
-	at com.taxcalc/com.taxcalc.ui.PayerDialogUITest.editExistingPayer_changeName_saveUpdates(PayerDialogUiTest.java:140)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-
+Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 62.00 s -- in com.taxcalc.ui.PayerDialogUITest

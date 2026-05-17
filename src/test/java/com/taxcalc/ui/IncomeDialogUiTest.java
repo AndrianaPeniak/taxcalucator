@@ -53,8 +53,6 @@ class IncomeDialogUITest {
         stage.show();
     }
 
-    // --- Початковий стан ---
-
     @Test
     void initialState_isSavedFalse() {
         assertFalse(controller.isSaved());
@@ -76,8 +74,6 @@ class IncomeDialogUITest {
     void initialState_amountFieldEmpty(FxRobot robot) {
         Assertions.assertThat(robot.lookup(FX_AMOUNT).queryAs(TextField.class)).hasText("");
     }
-
-    // --- Видимість специфічних полів ---
 
     @Test
     void selectSalary_primaryEmploymentVisible(FxRobot robot) {
@@ -148,8 +144,6 @@ class IncomeDialogUITest {
         assertFalse(robot.lookup(FX_KVED).queryAs(TextField.class).isVisible());
         assertFalse(robot.lookup(FX_DONOR_REL).queryComboBox().isVisible());
     }
-
-    // --- Валідація ---
 
     @Test
     void saveEmptyAmount_showsWarning(FxRobot robot) {
@@ -225,8 +219,6 @@ class IncomeDialogUITest {
         assertTrue(controller.isSaved());
         assertEquals("62.01", ((FopIncome) controller.getIncome()).getKvedCode());
     }
-
-    // --- Збереження всіх типів доходів ---
 
     @Test
     void saveSalary_primaryEmploymentTrue(FxRobot robot) {
@@ -345,17 +337,15 @@ class IncomeDialogUITest {
     void saveVehicleTax_createsVehicleTaxObject(FxRobot robot) {
         selectIncomeType(robot, "Транспортний податок");
 
-        // ВАЖЛИВО: для VehicleTax сума читається з tfAmount перед побудовою об'єкта.
-        // Валідація вимагає val >= 0, тому вводимо 25000 (фіксований розмір податку),
-        // хоча фактична сума буде перелічена через getAmount() у VehicleTax.
+
         robot.clickOn(FX_AMOUNT).write("25000");
 
         int currentYear = LocalDate.now().getYear();
         Spinner<Integer> yearSp = (Spinner<Integer>) robot.lookup(FX_VEHICLE_YEAR).queryAs(Spinner.class);
         Spinner<Integer> volSp  = (Spinner<Integer>) robot.lookup(FX_ENGINE_VOL).queryAs(Spinner.class);
         robot.interact(() -> {
-            yearSp.getValueFactory().setValue(currentYear - 2); // вік 2 роки → підпадає під податок
-            volSp.getValueFactory().setValue(3500);              // > 3000 см³ → підпадає під податок
+            yearSp.getValueFactory().setValue(currentYear - 2);
+            volSp.getValueFactory().setValue(3500);
         });
 
         robot.clickOn(BTN_SAVE);
@@ -367,7 +357,6 @@ class IncomeDialogUITest {
         assertEquals(25_000.0, vt.calculateTax(payer), 0.01);
     }
 
-    // --- Кнопка «Скасувати» ---
 
     @Test
     void cancelButton_isSavedFalse(FxRobot robot) {
@@ -385,7 +374,6 @@ class IncomeDialogUITest {
         assertNull(controller.getIncome());
     }
 
-    // --- Редагування існуючого доходу ---
 
     @Test
     void editExistingSalary_amountAndFlagPrePopulated(FxRobot robot) {
@@ -414,15 +402,14 @@ class IncomeDialogUITest {
         existing.setId(99L);
         robot.interact(() -> controller.setContext(payer, existing));
 
-        // Виділяємо весь текст і замінюємо нове значення
-        robot.clickOn(FX_AMOUNT).eraseText(999).write("55000");
+        robot.clickOn(FX_AMOUNT);
+        robot.interact(() -> ((TextField) robot.lookup(FX_AMOUNT).query()).selectAll());
+        robot.write("55000");
         robot.clickOn(BTN_SAVE);
 
         assertEquals(99L, controller.getIncome().getId());
         assertEquals(55_000, controller.getIncome().getAmount(), 0.01);
     }
-
-    // --- Опис ---
 
     @Test
     void saveWithDescription_descriptionStored(FxRobot robot) {
@@ -442,7 +429,6 @@ class IncomeDialogUITest {
         assertTrue(desc == null || desc.isBlank());
     }
 
-    // --- Утиліта ---
 
     @SuppressWarnings("unchecked")
     private void selectIncomeType(FxRobot robot, String type) {

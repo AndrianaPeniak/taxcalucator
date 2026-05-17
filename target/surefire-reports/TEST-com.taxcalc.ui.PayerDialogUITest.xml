@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.taxcalc.ui.PayerDialogUITest" time="150.989" tests="19" errors="0" skipped="0" failures="1">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.taxcalc.ui.PayerDialogUITest" time="61.999" tests="19" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="17"/>
     <property name="javafx.runtime.version" value="21.0.1+6"/>
@@ -16,7 +16,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="UA"/>
     <property name="sun.boot.library.path" value="/opt/homebrew/Cellar/openjdk@17/17.0.19/libexec/openjdk.jdk/Contents/Home/lib"/>
-    <property name="sun.java.command" value="org.apache.maven.surefire.booter.ForkedBooter /Users/andy/Downloads/taxcal-fixed 3/target/surefire 2026-05-17T22-33-58_100-jvmRun1 surefire-20260517223358197_1tmp surefire_0-20260517223358197_2tmp"/>
+    <property name="sun.java.command" value="org.apache.maven.surefire.booter.ForkedBooter /Users/andy/Downloads/taxcal-fixed 3/target/surefire 2026-05-17T23-01-21_272-jvmRun1 surefire-20260517230121360_1tmp surefire_0-20260517230121360_2tmp"/>
     <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/Users/andy/Downloads/taxcal-fixed 3/target/test-classes:/Users/andy/.m2/repository/org/openjfx/javafx-controls/21.0.1/javafx-controls-21.0.1.jar:/Users/andy/.m2/repository/org/openjfx/javafx-graphics/21.0.1/javafx-graphics-21.0.1.jar:/Users/andy/.m2/repository/org/openjfx/javafx-base/21.0.1/javafx-base-21.0.1.jar:/Users/andy/.m2/repository/org/openjfx/javafx-fxml/21.0.1/javafx-fxml-21.0.1.jar:/Users/andy/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.1/junit-jupiter-5.10.1.jar:/Users/andy/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar:/Users/andy/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/andy/.m2/repository/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar:/Users/andy/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/andy/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.1/junit-jupiter-params-5.10.1.jar:/Users/andy/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.1/junit-jupiter-engine-5.10.1.jar:/Users/andy/.m2/repository/org/junit/platform/junit-platform-engine/1.10.1/junit-platform-engine-1.10.1.jar:/Users/andy/.m2/repository/org/mockito/mockito-junit-jupiter/5.7.0/mockito-junit-jupiter-5.7.0.jar:/Users/andy/.m2/repository/org/mockito/mockito-core/5.7.0/mockito-core-5.7.0.jar:/Users/andy/.m2/repository/net/bytebuddy/byte-buddy/1.14.9/byte-buddy-1.14.9.jar:/Users/andy/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.9/byte-buddy-agent-1.14.9.jar:/Users/andy/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/andy/.m2/repository/com/icegreen/greenmail-junit5/2.0.1/greenmail-junit5-2.0.1.jar:/Users/andy/.m2/repository/com/icegreen/greenmail/2.0.1/greenmail-2.0.1.jar:/Users/andy/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/Users/andy/.m2/repository/org/testfx/testfx-core/4.0.18/testfx-core-4.0.18.jar:/Users/andy/.m2/repository/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar:/Users/andy/.m2/repository/org/assertj/assertj-core/3.13.2/assertj-core-3.13.2.jar:/Users/andy/.m2/repository/org/osgi/org.osgi.core/6.0.0/org.osgi.core-6.0.0.jar:/Users/andy/.m2/repository/org/testfx/testfx-junit5/4.0.18/testfx-junit5-4.0.18.jar:/Users/andy/.m2/repository/org/testfx/openjfx-monocle/17.0.10/openjfx-monocle-17.0.10.jar:"/>
@@ -67,36 +67,23 @@
     <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="java.class.version" value="61.0"/>
   </properties>
-  <testcase name="saveWithMaxChildren_succeeds(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="5.112"/>
-  <testcase name="initialState_childrenCountIsZero(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="0.326"/>
-  <testcase name="initialState_fopGroupDefaultNone(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="0.323"/>
-  <testcase name="fillPayer_fopGroup3_savedCorrectly(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="5.1"/>
-  <testcase name="fillPayer_withChildren_savedCorrectly(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="4.652"/>
-  <testcase name="cancelButton_notSaved(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="3.44"/>
+  <testcase name="saveWithMaxChildren_succeeds(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="5.019"/>
+  <testcase name="initialState_childrenCountIsZero(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="0.334"/>
+  <testcase name="initialState_fopGroupDefaultNone(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="0.328"/>
+  <testcase name="fillPayer_fopGroup3_savedCorrectly(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="5.098"/>
+  <testcase name="fillPayer_withChildren_savedCorrectly(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="4.692"/>
+  <testcase name="cancelButton_notSaved(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="3.475"/>
   <testcase name="saveWithNineDigitTaxId_showsWarning(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="4.976"/>
-  <testcase name="fillValidPayer_saveSucceeds(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="4.574"/>
-  <testcase name="editExistingPayer_changeName_saveUpdates(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="92.367">
-    <failure message="expected: &lt;Нове Прізвище Іванович&gt; but was: &lt;Нове Прізвище Івановичькович&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <Нове Прізвище Іванович> but was: <Нове Прізвище Івановичькович>
-	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
-	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
-	at com.taxcalc/com.taxcalc.ui.PayerDialogUITest.editExistingPayer_changeName_saveUpdates(PayerDialogUiTest.java:140)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-]]></failure>
-  </testcase>
-  <testcase name="saveWithEmptyFullName_showsWarning(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="2.427"/>
-  <testcase name="editExistingPayer_fieldsPrePopulated(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="0.397"/>
-  <testcase name="saveWithTwoWordName_showsWarning(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="3.794"/>
-  <testcase name="saveWithHyphenatedName_succeeds(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="5.103"/>
-  <testcase name="saveWithLatinName_showsWarning(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="4.879"/>
-  <testcase name="saveWithLettersInTaxId_showsWarning(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="4.704"/>
-  <testcase name="initialState_fieldsAreEmpty(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="0.331"/>
-  <testcase name="saveWithEmptyTaxId_showsWarning(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="3.721"/>
-  <testcase name="initialState_exemptUnchecked(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="0.334"/>
-  <testcase name="fillPayer_exemptChecked_savedCorrectly(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="4.405"/>
+  <testcase name="fillValidPayer_saveSucceeds(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="4.593"/>
+  <testcase name="editExistingPayer_changeName_saveUpdates(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="3.352"/>
+  <testcase name="saveWithEmptyFullName_showsWarning(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="2.443"/>
+  <testcase name="editExistingPayer_fieldsPrePopulated(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="0.385"/>
+  <testcase name="saveWithTwoWordName_showsWarning(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="3.793"/>
+  <testcase name="saveWithHyphenatedName_succeeds(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="5.09"/>
+  <testcase name="saveWithLatinName_showsWarning(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="4.864"/>
+  <testcase name="saveWithLettersInTaxId_showsWarning(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="4.697"/>
+  <testcase name="initialState_fieldsAreEmpty(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="0.333"/>
+  <testcase name="saveWithEmptyTaxId_showsWarning(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="3.767"/>
+  <testcase name="initialState_exemptUnchecked(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="0.322"/>
+  <testcase name="fillPayer_exemptChecked_savedCorrectly(FxRobot)" classname="com.taxcalc.ui.PayerDialogUITest" time="4.408"/>
 </testsuite>
