@@ -30,7 +30,7 @@ public class TaxPayerRepositoryImpl implements TaxPayerRepository {
                 bindPayerParams(ps, payer);
                 ps.executeUpdate();
             }
-            // SQLite-специфічний спосіб отримання останнього id
+            // отримання останнього id
             try (Statement st = conn.createStatement();
                  ResultSet rs = st.executeQuery("SELECT last_insert_rowid()")) {
                 if (rs.next()) {
@@ -115,7 +115,7 @@ public class TaxPayerRepositoryImpl implements TaxPayerRepository {
         return result;
     }
 
-    // ── Приватні ─────────────────────────────────────────────────────────────
+    // Приватні методи
 
     private void bindPayerParams(PreparedStatement ps, TaxPayer p) throws SQLException {
         ps.setString(1, p.getFullName());

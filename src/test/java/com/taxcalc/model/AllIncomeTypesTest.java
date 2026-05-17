@@ -22,8 +22,6 @@ class AllIncomeTypesTest {
         exemptPayer = new TaxPayer("Пільговик", "3256789126", 0, true, FopGroup.NONE);
     }
 
-    // ── RoyaltyIncome ────────────────────────────────────────────────────────
-
     @Test
     void royalty_taxReducedByExpenseRatio() {
         RoyaltyIncome inc = new RoyaltyIncome(10_000, LocalDate.now(), "Роялті");
@@ -51,8 +49,7 @@ class AllIncomeTypesTest {
                 () -> new RoyaltyIncome(1_000, LocalDate.now(), "test", 1.5));
     }
 
-    // ── PropertySaleIncome ────────────────────────────────────────────────────
-
+    // PropertySaleIncome
     @Test
     void propertySale_firstRealEstate_zeroTax() {
         PropertySaleIncome inc = new PropertySaleIncome(500_000, LocalDate.now(), "Продаж",
@@ -89,8 +86,7 @@ class AllIncomeTypesTest {
         assertEquals(200_000 * TaxConstants.INCOME_TAX_RATE, inc.calculateTax(payer), 0.01);
     }
 
-    // ── GiftIncome ────────────────────────────────────────────────────────────
-
+    // GiftIncome
     @Test
     void gift_fromFirstDegreeRelative_zeroTax() {
         GiftIncome inc = new GiftIncome(50_000, LocalDate.now(), "Подарунок",
@@ -114,8 +110,7 @@ class AllIncomeTypesTest {
         assertEquals(10_000 * TaxConstants.INCOME_TAX_RATE, inc.calculateTax(payer), 0.01);
     }
 
-    // ── ForeignTransferIncome ─────────────────────────────────────────────────
-
+    // ForeignTransferIncome
     @Test
     void foreignTransfer_fromRelative_zeroTax() {
         ForeignTransferIncome inc = new ForeignTransferIncome(20_000, LocalDate.now(), "Переказ", true);
@@ -129,8 +124,7 @@ class AllIncomeTypesTest {
         assertEquals(20_000 * TaxConstants.MILITARY_TAX_RATE, inc.calculateMilitaryTax(payer), 0.01);
     }
 
-    // ── FinancialAidIncome ────────────────────────────────────────────────────
-
+    // FinancialAidIncome
     @Test
     void financialAid_belowLimit_zeroTax() {
         FinancialAidIncome inc = new FinancialAidIncome(
@@ -146,8 +140,7 @@ class AllIncomeTypesTest {
         assertEquals(5_000 * TaxConstants.MILITARY_TAX_RATE, inc.calculateMilitaryTax(payer), 0.01);
     }
 
-    // ── VehicleTax ────────────────────────────────────────────────────────────
-
+    // VehicleTax
     @Test
     void vehicleTax_qualifyingCar_fixedAmount() {
         int year = LocalDate.now().getYear() - 3;

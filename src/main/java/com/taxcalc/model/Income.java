@@ -28,7 +28,7 @@ public abstract class Income {
         this.description = description;
     }
 
-    // ───── Абстрактні методи ─────
+    // Абстрактні методи
 
     /**
      * Розраховує суму ПДФО (або єдиного податку для ФОП) для цього доходу.
@@ -52,14 +52,14 @@ public abstract class Income {
      */
     public abstract String getIncomeTypeName();
 
-    // ───── Загальна логіка ─────
+    // Загальна логіка
 
     /** Сумарні податки (ПДФО + ВЗ). */
     public double calculateTotalTax(TaxPayer payer) {
         return calculateTax(payer) + calculateMilitaryTax(payer);
     }
 
-    // ───── Getters / Setters ─────
+    // Getters / Setters
 
     public long getId() { return id; }
     public void setId(long id) { this.id = id; }

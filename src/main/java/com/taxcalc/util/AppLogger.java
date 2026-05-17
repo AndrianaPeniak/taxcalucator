@@ -21,8 +21,7 @@ public final class AppLogger {
         return INSTANCE;
     }
 
-    // ── Звичайні рівні ────────────────────────────────────────────────────────
-
+    // Звичайні рівні
     public void info(String message) {
         logger.info(message);
     }
@@ -46,8 +45,7 @@ public final class AppLogger {
         logger.error(message, cause);
     }
 
-    // ── Критичні помилки (з email-сповіщенням) ───────────────────────────────
-
+    // Критичні помилки (з email-сповіщенням)
     /**
      * Критична помилка: записує до логу та надсилає email адміністратору.
      * Використовувати для: відсутності БД, невідновних виключень.
@@ -65,8 +63,7 @@ public final class AppLogger {
         critical("Відсутнє з'єднання з базою даних або БД пошкоджена.", cause);
     }
 
-    // ── Зручні перевантаження ─────────────────────────────────────────────────
-
+    // Зручні перевантаження
     public void info(String template, Object... args) {
         logger.info(template, args);
     }
@@ -79,8 +76,7 @@ public final class AppLogger {
         logger.error(message);
     }
 
-    // ── Приватні методи ────────────────────────────────────────────────────────
-
+    // Приватні методи
     private String buildEmailBody(String message, Throwable cause) {
         StringBuilder sb = new StringBuilder();
         sb.append("Час: ").append(java.time.LocalDateTime.now()).append("\n");

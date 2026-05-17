@@ -38,7 +38,7 @@ class ServiceCoverageTest {
         return new TaxSummary(income, income.calculateTax(p), income.calculateMilitaryTax(p));
     }
 
-    // ── TaxCalculatorService — FOP groups ─────────────────────────────────────
+    // TaxCalculatorService
 
     @Test
     void calculateTaxes_fopGroup1_correctFixedTax() {
@@ -76,7 +76,7 @@ class ServiceCoverageTest {
         assertEquals(50_000 - calcService.sumTotalTax(summaries), net, 0.01);
     }
 
-    // ── TaxFilterAndSortService ───────────────────────────────────────────────
+    // TaxFilterAndSortService
 
     @Test
     void findByIncomeAmountExceeding_returnsAboveThreshold() {
@@ -99,7 +99,7 @@ class ServiceCoverageTest {
         assertTrue(filterService.findByIncomeAmountExceeding(list, 100_000).isEmpty());
     }
 
-    // ── TaxReportService ──────────────────────────────────────────────────────
+    // TaxReportService
 
     @Test
     void generateTextReport_withEmptySummaries_noException() {
@@ -141,7 +141,7 @@ class ServiceCoverageTest {
         assertTrue(paths[1].toFile().exists());
     }
 
-    // ── FopValidatorService ───────────────────────────────────────────────────
+    // FopValidatorService
 
     @Test
     void fopValidator_tobaccoProduction_forbidden() {

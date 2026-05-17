@@ -12,7 +12,7 @@ import java.sql.Statement;
 import java.util.Properties;
 
 /**
- * Синглтон-конфігурація підключення до SQLite.
+ * Підключення до SQLite.
  * Виконує ініціалізацію схеми БД при першому запуску.
  */
 public final class DatabaseConfig {
@@ -31,13 +31,13 @@ public final class DatabaseConfig {
         return INSTANCE;
     }
 
-    // ── Публічне API ─────────────────────────────────────────────────────────
+    // Публічне API
 
     public Connection getConnection() {
         try {
             if (connection == null || connection.isClosed()) {
                 connection = DriverManager.getConnection(dbUrl);
-                // Обов'язково для SQLite: підтримка зовнішніх ключів
+                // підтримка зовнішніх ключів
                 try (Statement st = connection.createStatement()) {
                     st.execute("PRAGMA foreign_keys = ON");
                 }
@@ -84,7 +84,7 @@ public final class DatabaseConfig {
                     st.execute(trimmed);
                 }
             }
-            // Міграція: додаємо sale_number якщо таблиця вже існує без цієї колонки
+            // додання sale_number якщо таблиця вже існує без цієї колонки
             migrateAddSaleNumber(st);
             log.info("Схему БД ініціалізовано (або вже існує).");
         } catch (SQLException e) {
@@ -125,7 +125,7 @@ public final class DatabaseConfig {
         }
     }
 
-    // ── Приватні ─────────────────────────────────────────────────────────────
+    // Приватні
 
     private void loadProperties() {
         Properties props = new Properties();

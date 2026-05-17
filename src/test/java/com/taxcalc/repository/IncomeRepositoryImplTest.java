@@ -39,8 +39,7 @@ class IncomeRepositoryImplTest {
         return income;
     }
 
-    // ── save ──────────────────────────────────────────────────────────────────
-
+    // save
     @Test
     void save_salary_persistsAndAssignsId() {
         Income saved = incomeRepo.save(makeSalary(50_000));
@@ -68,8 +67,7 @@ class IncomeRepositoryImplTest {
         }
     }
 
-    // ── findById ──────────────────────────────────────────────────────────────
-
+    // findById
     @Test
     void findById_existing_returnsIncome() {
         Income saved = incomeRepo.save(makeSalary(50_000));
@@ -83,8 +81,7 @@ class IncomeRepositoryImplTest {
         assertTrue(incomeRepo.findById(9999L).isEmpty());
     }
 
-    // ── update ────────────────────────────────────────────────────────────────
-
+    // update
     @Test
     void update_changesAmount() {
         Income saved = incomeRepo.save(makeSalary(50_000));
@@ -94,8 +91,7 @@ class IncomeRepositoryImplTest {
         assertEquals(75_000, updated.getAmount(), 0.01);
     }
 
-    // ── deleteById ────────────────────────────────────────────────────────────
-
+    // deleteById
     @Test
     void deleteById_removesRecord() {
         Income saved = incomeRepo.save(makeSalary(50_000));
@@ -103,8 +99,7 @@ class IncomeRepositoryImplTest {
         assertTrue(incomeRepo.findById(saved.getId()).isEmpty());
     }
 
-    // ── findAllByPayerId ──────────────────────────────────────────────────────
-
+    // findAllByPayerId
     @Test
     void findAllByPayerId_multipleIncomes_returnsAll() {
         incomeRepo.save(makeSalary(10_000));
@@ -134,8 +129,7 @@ class IncomeRepositoryImplTest {
         assertEquals(10_000, result.get(0).getAmount(), 0.01);
     }
 
-    // ── deleteAllByPayerId ────────────────────────────────────────────────────
-
+    // deleteAllByPayerId
     @Test
     void deleteAllByPayerId_removesAllForPayer() {
         incomeRepo.save(makeSalary(10_000));
@@ -144,8 +138,7 @@ class IncomeRepositoryImplTest {
         assertTrue(incomeRepo.findAllByPayerId(savedPayer.getId()).isEmpty());
     }
 
-    // ── Каскадне видалення ────────────────────────────────────────────────────
-
+    // Каскадне видалення
     @Test
     void cascade_deletePayer_removesAllIncomes() {
         incomeRepo.save(makeSalary(10_000));

@@ -3,137 +3,284 @@
    ═══════════════════════════════════════════════════════════════ */
 
 .root {
-    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
     -fx-font-size: 13px;
-    -fx-background-color: #f4f6f9;
+    -fx-background-color: #f0f6f9;
 }
 
-/* ── Шапка ── */
+/* Шапка */
 .header-bar {
-    -fx-background-color: #1a3a5c;
+    -fx-background-color: #b2d8f0;
 }
 .header-title {
-    -fx-text-fill: white;
+    -fx-text-fill: #2c5f7a;
     -fx-font-size: 17px;
     -fx-font-weight: bold;
 }
 
-/* ── Бокова панель ── */
+/* Бокова панель */
 .side-panel {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #dde3ea;
+    -fx-background-color: #f7fbfe;
+    -fx-border-color: #cce4f5;
     -fx-border-width: 0 1 0 0;
 }
 
-/* ── Заголовки секцій ── */
+/* Заголовки секцій */
 .section-title {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1a3a5c;
+    -fx-text-fill: #2c5f7a;
 }
 
-/* ── Кнопки ── */
+/* Кнопки — загальні  */
+.button {
+    -fx-font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 6 16 6 16;
+}
+
+/* Синя */
 .btn-primary {
-    -fx-background-color: #1565c0;
-    -fx-text-fill: white;
-    -fx-background-radius: 5;
+    -fx-background-color: #a8d8f0;
+    -fx-text-fill: #1a4f6e;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #7bbfe8;
+    -fx-border-width: 1;
     -fx-cursor: hand;
 }
-.btn-primary:hover { -fx-background-color: #1976d2; }
+.btn-primary:hover {
+    -fx-background-color: #85c8eb;
+    -fx-border-color: #5aaee0;
+}
+.btn-primary:pressed {
+    -fx-background-color: #6ab8e4;
+}
 
+/* Сіра */
 .btn-secondary {
-    -fx-background-color: #546e7a;
-    -fx-text-fill: white;
-    -fx-background-radius: 5;
+    -fx-background-color: #d6e8f0;
+    -fx-text-fill: #3a5f70;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #aacfdf;
+    -fx-border-width: 1;
     -fx-cursor: hand;
 }
-.btn-secondary:hover { -fx-background-color: #607d8b; }
+.btn-secondary:hover {
+    -fx-background-color: #bfd8e8;
+    -fx-border-color: #90bed4;
+}
+.btn-secondary:pressed {
+    -fx-background-color: #aaccd8;
+}
 
+/* Червона */
 .btn-danger {
-    -fx-background-color: #c62828;
-    -fx-text-fill: white;
-    -fx-background-radius: 5;
+    -fx-background-color: #f5b8b8;
+    -fx-text-fill: #7a2020;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #e88a8a;
+    -fx-border-width: 1;
     -fx-cursor: hand;
 }
-.btn-danger:hover { -fx-background-color: #e53935; }
+.btn-danger:hover {
+    -fx-background-color: #f09898;
+    -fx-border-color: #d96868;
+}
+.btn-danger:pressed {
+    -fx-background-color: #e87878;
+}
 
+/* Зелена  */
 .btn-success {
-    -fx-background-color: #2e7d32;
-    -fx-text-fill: white;
-    -fx-background-radius: 5;
+    -fx-background-color: #b2e4c0;
+    -fx-text-fill: #1e5c30;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #80cc98;
+    -fx-border-width: 1;
     -fx-cursor: hand;
 }
-.btn-success:hover { -fx-background-color: #388e3c; }
+.btn-success:hover {
+    -fx-background-color: #90d8a8;
+    -fx-border-color: #5cbd80;
+}
+.btn-success:pressed {
+    -fx-background-color: #70cc90;
+}
 
-/* ── Таблиця ── */
+/* Таблиця */
 .table-view {
-    -fx-background-color: white;
-    -fx-border-color: #dde3ea;
-    -fx-border-radius: 5;
+    -fx-background-color: #fafefe;
+    -fx-border-color: #cce4f5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
 }
 .table-view .column-header {
-    -fx-background-color: #e3eaf3;
+    -fx-background-color: #d8eef9;
     -fx-font-weight: bold;
-    -fx-text-fill: #1a3a5c;
+    -fx-text-fill: #2c5f7a;
+}
+.table-view .column-header-background {
+    -fx-background-color: #d8eef9;
+}
+.table-row-cell {
+    -fx-background-color: #fafefe;
+}
+.table-row-cell:odd {
+    -fx-background-color: #f2fafd;
 }
 .table-row-cell:selected {
-    -fx-background-color: #bbdefb;
-    -fx-text-fill: #0d2137;
+    -fx-background-color: #c2e8f7;
+    -fx-text-fill: #1a3f55;
+}
+.table-row-cell:selected .text {
+    -fx-fill: #1a3f55;
 }
 
-/* ── Підсумкова панель ── */
+/* Підсумкова панель */
 .summary-box {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #dde3ea;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
+    -fx-background-color: #f7fbfe;
+    -fx-border-color: #b8d8ee;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
 }
 .summary-label {
     -fx-font-weight: bold;
-    -fx-text-fill: #455a64;
+    -fx-text-fill: #4a7080;
 }
 .summary-value {
-    -fx-text-fill: #37474f;
+    -fx-text-fill: #2c5060;
     -fx-min-width: 120px;
 }
 .summary-value-bold {
-    -fx-text-fill: #c62828;
+    -fx-text-fill: #c04040;
     -fx-font-weight: bold;
     -fx-font-size: 14px;
     -fx-min-width: 120px;
 }
 .summary-value-green {
-    -fx-text-fill: #2e7d32;
+    -fx-text-fill: #2e7a40;
     -fx-font-weight: bold;
     -fx-font-size: 14px;
     -fx-min-width: 120px;
 }
 
-/* ── Панель фільтра ── */
+/* Панель фільтра */
 .filter-pane {
-    -fx-background-color: #f9fbfc;
-    -fx-border-color: #cfd8dc;
-    -fx-border-radius: 5;
+    -fx-background-color: #f0f8fc;
+    -fx-border-color: #c0dced;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
 }
 
-/* ── Текстові поля ── */
+/* Текстові поля */
 .text-field, .combo-box, .date-picker .text-field {
-    -fx-background-radius: 4;
-    -fx-border-color: #b0bec5;
-    -fx-border-radius: 4;
-    -fx-padding: 4 8 4 8;
+    -fx-background-radius: 10;
+    -fx-border-color: #a8cfe0;
+    -fx-border-radius: 10;
+    -fx-padding: 5 10 5 10;
+    -fx-background-color: #f5fbfe;
 }
 .text-field:focused, .combo-box:focused {
-    -fx-border-color: #1565c0;
+    -fx-border-color: #5aaedc;
+    -fx-background-color: #eaf6fc;
 }
 
-/* ── ListView ── */
+/* ListView */
 .list-view {
-    -fx-background-color: white;
-    -fx-border-color: #dde3ea;
-    -fx-border-radius: 4;
+    -fx-background-color: #f7fbfe;
+    -fx-border-color: #c0dced;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 5 10 5 10;
+}
+.list-cell:odd {
+    -fx-background-color: #f0f8fc;
 }
 .list-cell:selected {
-    -fx-background-color: #1565c0;
-    -fx-text-fill: white;
+    -fx-background-color: #a8d8f0;
+    -fx-text-fill: #1a4060;
+}
+.list-cell:hover {
+    -fx-background-color: #d0edf8;
+}
+
+/* Spinner */
+.spinner {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #a8cfe0;
+}
+.spinner .text-field {
+    -fx-background-radius: 10 0 0 10;
+}
+
+/* Separator */
+.separator .line {
+    -fx-border-color: #c8e4f2;
+    -fx-border-width: 1;
+}
+
+/* Label загальний */
+.label {
+    -fx-font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+}
+
+/* TitledPane */
+.titled-pane > .title {
+    -fx-background-color: #d8eef9;
+    -fx-text-fill: #2c5f7a;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8 8 0 0;
+}
+.titled-pane > .title:hover {
+    -fx-background-color: #c4e4f5;
+}
+.titled-pane > *.content {
+    -fx-border-color: #c0dced;
+    -fx-background-color: #f0f8fc;
+}
+
+/* CheckBox */
+.check-box .box {
+    -fx-background-color: #f0f8fc;
+    -fx-border-color: #90c8e0;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+.check-box:selected .box {
+    -fx-background-color: #90c8e0;
+}
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+/* ComboBox список */
+.combo-box-popup .list-view {
+    -fx-background-color: #f5fbfe;
+    -fx-border-color: #90c8e0;
+}
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #a8d8f0;
+    -fx-text-fill: #1a4060;
+}
+
+/* ScrollBar */
+.scroll-bar {
+    -fx-background-color: #e8f4f9;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #90c0d8;
+    -fx-background-radius: 6;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: #68a8c8;
 }

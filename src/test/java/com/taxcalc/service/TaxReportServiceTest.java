@@ -32,8 +32,7 @@ class TaxReportServiceTest {
         );
     }
 
-    // ── Текстовий звіт ────────────────────────────────────────────────────────
-
+    // Текстовий звіт
     @Test
     void generateTextReport_containsPayerName() {
         String report = reportService.generateTextReport(payer, summaries);
@@ -68,8 +67,7 @@ class TaxReportServiceTest {
         assertTrue(report.contains("РАЗОМ"));
     }
 
-    // ── CSV-звіт ──────────────────────────────────────────────────────────────
-
+    // CSV-звіт
     @Test
     void generateCsvReport_containsBom() {
         String csv = reportService.generateCsvReport(payer, summaries);
@@ -100,8 +98,7 @@ class TaxReportServiceTest {
         assertTrue(dataSection.matches("[\\s\\S]*\\d,\\d{2}[\\s\\S]*"));
     }
 
-    // ── Збереження файлів ─────────────────────────────────────────────────────
-
+    // Збереження файлів
     @Test
     void saveTextReport_createsFile(@TempDir Path dir) throws Exception {
         String report = reportService.generateTextReport(payer, summaries);

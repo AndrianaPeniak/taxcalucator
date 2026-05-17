@@ -33,7 +33,7 @@ public class TaxCalculatorService {
             double tax      = income.calculateTax(payer);
             double military = income.calculateMilitaryTax(payer);
 
-            // Для зарплатних доходів застосовуємо ПСП (вже вбудована в SalaryIncome.calculateTax),
+            // Для зарплатних доходів застосовуємо ПСП,
             // але якщо платник пільговик — перевіряємо окремо
             if (payer.isExempt()) {
                 tax      = 0;
@@ -104,7 +104,7 @@ public class TaxCalculatorService {
         return Math.max(0, adjusted);
     }
 
-    // ── Приватні ─────────────────────────────────────────────────────────────
+    // Приватні
 
     private void logTotals(List<TaxSummary> summaries) {
         double totalTax = summaries.stream().mapToDouble(TaxSummary::getTotalTax).sum();

@@ -36,8 +36,7 @@ class TaxPayerServiceTest {
         payer.setId(1L);
     }
 
-    // ── Платники ──────────────────────────────────────────────────────────────
-
+    // Платники
     @Test
     void createPayer_callsSaveOnRepo() {
         when(payerRepo.save(any())).thenReturn(payer);
@@ -79,8 +78,7 @@ class TaxPayerServiceTest {
         assertEquals(1, result.size());
     }
 
-    // ── Доходи ────────────────────────────────────────────────────────────────
-
+    // Доходи
     @Test
     void addIncome_validIncome_savesWithPayerId() {
         SalaryIncome income = new SalaryIncome(50_000, LocalDate.now(), "ЗП", true);
@@ -125,8 +123,7 @@ class TaxPayerServiceTest {
         assertEquals(1, result.size());
     }
 
-    // ── Розрахунки ────────────────────────────────────────────────────────────
-
+    // Розрахунки
     @Test
     void calculateTaxesForPayer_validPayer_returnsSummaries() {
         SalaryIncome income = new SalaryIncome(50_000, LocalDate.now(), "ЗП", true);
@@ -154,8 +151,7 @@ class TaxPayerServiceTest {
         assertTrue(summaries.isEmpty());
     }
 
-    // ── Сортування та фільтрація ──────────────────────────────────────────────
-
+    // Сортування та фільтрація
     @Test
     void sortByTaxDesc_delegatesToFilterSort() {
         when(payerRepo.findById(1L)).thenReturn(Optional.of(payer));

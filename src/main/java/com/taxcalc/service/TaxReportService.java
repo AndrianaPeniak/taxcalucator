@@ -23,7 +23,7 @@ public class TaxReportService {
     private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     private static final String SEPARATOR = "-".repeat(80);
 
-    // ── Текстовий звіт ────────────────────────────────────────────────────────
+    // Текстовий звіт
 
     /**
      * Генерує читабельний текстовий звіт і повертає його як рядок.
@@ -94,7 +94,7 @@ public class TaxReportService {
         }
     }
 
-    // ── CSV-звіт ──────────────────────────────────────────────────────────────
+    // CSV-звіт
 
     /**
      * Генерує CSV-вміст звіту для відкриття у Excel/LibreOffice.
@@ -178,7 +178,7 @@ public class TaxReportService {
         return new Path[]{textPath, csvPath};
     }
 
-    // ── Приватні утиліти ──────────────────────────────────────────────────────
+    // Приватні утиліти
 
     private String truncate(String str, int maxLen) {
         return str.length() <= maxLen ? str : str.substring(0, maxLen - 1) + "…";

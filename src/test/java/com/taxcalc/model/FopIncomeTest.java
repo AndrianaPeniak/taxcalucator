@@ -13,8 +13,7 @@ class FopIncomeTest {
         return new TaxPayer("Підприємець", "1234567899", 0, false, group);
     }
 
-    // ── Дозволені КВЕД ────────────────────────────────────────────────────────
-
+    // Дозволені КВЕД
     @Test
     void isKvedAllowed_itDevelopment_true() {
         FopIncome inc = new FopIncome(10_000, LocalDate.now(), "", "62.01");
@@ -33,8 +32,7 @@ class FopIncomeTest {
         assertTrue(inc.isKvedAllowed());
     }
 
-    // ── Заборонені КВЕД ───────────────────────────────────────────────────────
-
+    // Заборонені КВЕД
     @Test
     void isKvedAllowed_financialActivity_false() {
         assertFalse(new FopIncome(1_000, LocalDate.now(), "", "64.19").isKvedAllowed());
@@ -52,8 +50,7 @@ class FopIncomeTest {
         assertFalse(new FopIncome(1_000, LocalDate.now(), "", "05.10").isKvedAllowed());
     }
 
-    // ── Розрахунок ЄП ─────────────────────────────────────────────────────────
-
+    // Розрахунок ЄП
     @Test
     void calculateTax_group1_fixedRate() {
         FopIncome inc = new FopIncome(50_000, LocalDate.now(), "", "62.01");
@@ -85,7 +82,6 @@ class FopIncomeTest {
     @Test
     void calculateTax_forbiddenKved_alwaysEighteenPercent() {
         FopIncome inc = new FopIncome(100_000, LocalDate.now(), "", "64.19");
-        // Незважаючи на групу — загальна ставка 18 %
         assertEquals(100_000 * TaxConstants.INCOME_TAX_RATE,
                 inc.calculateTax(payerFop(FopGroup.GROUP_3)), 0.01);
     }
@@ -97,8 +93,7 @@ class FopIncomeTest {
         assertEquals(0.0, inc.calculateTax(exempt), 0.01);
     }
 
-    // ── Військовий збір ───────────────────────────────────────────────────────
-
+    // Військовий збір
     @Test
     void calculateMilitaryTax_group1_zero() {
         FopIncome inc = new FopIncome(50_000, LocalDate.now(), "", "62.01");

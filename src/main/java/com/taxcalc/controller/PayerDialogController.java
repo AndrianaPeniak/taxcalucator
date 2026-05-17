@@ -31,7 +31,7 @@ public class PayerDialogController {
         spChildrenCount.setValueFactory(factory);
     }
 
-    /** Заповнює форму даними існуючого платника (редагування). */
+    /** Зповнення форми даними існуючого платника. */
     public void setPayer(TaxPayer existing) {
         if (existing == null) return;
         this.payer = existing;
@@ -65,8 +65,7 @@ public class PayerDialogController {
     public boolean isSaved()    { return saved; }
     public TaxPayer getPayer()  { return payer; }
 
-    // ── Приватні ─────────────────────────────────────────────────────────────
-
+    // Приватні методи
     private boolean validate() {
         StringBuilder errors = new StringBuilder();
         if (tfFullName.getText() == null || tfFullName.getText().isBlank())

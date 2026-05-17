@@ -24,8 +24,7 @@ class PayerDialogControllerTest {
         controller = new PayerDialogController();
     }
 
-    // ── Початковий стан ───────────────────────────────────────────────────────
-
+    // Початковий стан
     @Test
     void initialState_isSavedFalse() {
         assertFalse(controller.isSaved());
@@ -35,8 +34,6 @@ class PayerDialogControllerTest {
     void initialState_getPayerNull() {
         assertNull(controller.getPayer());
     }
-
-    // ── setPayer — заповнення даними існуючого платника ───────────────────────
 
     @Test
     void setPayer_null_noException() {
@@ -48,22 +45,14 @@ class PayerDialogControllerTest {
     void setPayer_validPayer_storesReference() throws Exception {
         TaxPayer payer = new TaxPayer("Іван Петренко", "1234567899", 2, false, FopGroup.GROUP_3);
 
-        // setPayer без JavaFX просто зберігає посилання — перевіряємо через поле
-        // (UI-поля не ініціалізовані без Platform.startup, але метод не падає)
-        // Тест перевіряє що виняток не кидається при null-полях FXML
-        // Це нормально — JavaFX поля будуть null без Platform.startup
         try {
             controller.setPayer(payer);
         } catch (NullPointerException e) {
-            // Очікувана поведінка — FXML поля null без JavaFX Platform
-            // Важливо що не кидається інший виняток
         }
-        // Основна перевірка — контролер створено успішно
         assertNotNull(controller);
     }
 
-    // ── Валідація ІПН — через метод isValidTaxId ──────────────────────────────
-
+    // Валідація ІПН
     @Test
     void taxIdValidation_validIpn_passes() {
         // Перевіряємо що валідний ІПН проходить regex \\d{10}
@@ -90,8 +79,7 @@ class PayerDialogControllerTest {
         assertFalse("12345678901".matches("\\d{10}"));
     }
 
-    // ── FopGroup enum ─────────────────────────────────────────────────────────
-
+    // FopGroup enum
     @Test
     void fopGroup_allValues_available() {
         assertEquals(4, FopGroup.values().length);
@@ -109,8 +97,7 @@ class PayerDialogControllerTest {
         }
     }
 
-    // ── TaxPayer model — перевірка що контролер правильно створює ─────────────
-
+    // TaxPayer model
     @Test
     void taxPayer_construction_withAllFields() {
         TaxPayer p = new TaxPayer("Марія Коваленко", "3256789126", 3, true, FopGroup.GROUP_2);

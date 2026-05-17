@@ -29,7 +29,7 @@ class EmailServiceTest {
                     GreenMailConfiguration.aConfig()
                             .withUser("sender@test.com", "test-password")
             )
-            .withPerMethodLifecycle(true); // ← було false: скринька не очищувалась між тестами
+            .withPerMethodLifecycle(true);
 
     /**
      * Будує EmailService що вказує на локальний GreenMail замість реального SMTP.
@@ -46,8 +46,7 @@ class EmailServiceTest {
         );
     }
 
-    // ── Допоміжний метод читання тіла ────────────────────────────────────────
-
+    // Допоміжний метод читання тіла
     /**
      * Витягує plain-text тіло листа незалежно від того, чи воно є
      * простим рядком, чи загорнуте в Multipart-контейнер.
@@ -68,14 +67,13 @@ class EmailServiceTest {
         return "";
     }
 
-    // ── Основний сценарій ─────────────────────────────────────────────────────
+    // Основний сценарій
 
     @Test
     void sendErrorEmail_validConfig_emailDelivered() throws Exception {
         EmailService service = buildService();
         service.sendErrorEmail("Тест: критична помилка", "Деталі помилки: NullPointerException у рядку 42");
 
-        // GreenMail перехопив лист — перевіряємо
         MimeMessage[] received = greenMail.getReceivedMessages();
         assertEquals(1, received.length, "Очікувався рівно 1 лист");
     }
@@ -93,7 +91,7 @@ class EmailServiceTest {
         buildService().sendErrorEmail("Тема", "Тіло повідомлення про помилку");
 
         MimeMessage msg = greenMail.getReceivedMessages()[0];
-        String body = extractBody(msg); // ← було: (String) msg.getContent()
+        String body = extractBody(msg);
         assertTrue(body.contains("Тіло повідомлення про помилку"),
                 "Тіло листа не містить очікуваного тексту");
     }
@@ -118,11 +116,9 @@ class EmailServiceTest {
                 "Відправник не відповідає username: " + from);
     }
 
-    // ── Граничні випадки ──────────────────────────────────────────────────────
-
+    // Граничні випадки
     @Test
     void sendErrorEmail_emptyUsername_skipsWithoutException() {
-        // Якщо username порожній — лист не надсилається, але й виняток не кидається
         EmailService service = new EmailService(
                 "localhost", ServerSetupTest.SMTP.getPort(),
                 "",              // порожній username

@@ -50,7 +50,6 @@ public class TestDatabaseConfig {
             st.execute(DDL_PAYERS);
             st.execute(DDL_INCOMES);
         }
-        // Підміна singleton-з'єднання через рефлексію (тільки для тестів)
         var dbConfig = DatabaseConfig.getInstance();
         var field = DatabaseConfig.class.getDeclaredField("connection");
         field.setAccessible(true);

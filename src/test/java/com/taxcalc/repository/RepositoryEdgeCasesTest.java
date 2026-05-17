@@ -29,8 +29,7 @@ class RepositoryEdgeCasesTest {
                 new TaxPayer("Тест Платник", "1234567899", 0, false, FopGroup.NONE));
     }
 
-    // ── TaxPayerRepository — граничні випадки ─────────────────────────────────
-
+    // TaxPayerRepository
     @Test
     void update_nonExistentPayer_throwsDatabaseException() {
         TaxPayer ghost = new TaxPayer("Привид", "3256789126", 0, false, FopGroup.NONE);
@@ -73,8 +72,7 @@ class RepositoryEdgeCasesTest {
                    all.get(0).getFullName().startsWith("Т")); // Тест або Андрієнко
     }
 
-    // ── IncomeRepository — граничні випадки ───────────────────────────────────
-
+    // IncomeRepository
     @Test
     void update_nonExistentIncome_throwsDatabaseException() {
         SalaryIncome ghost = new SalaryIncome(50_000, LocalDate.now(), "Привид", true);
@@ -136,8 +134,7 @@ class RepositoryEdgeCasesTest {
         assertTrue(((ForeignTransferIncome) loaded).isFromFirstDegreeRelative());
     }
 
-    // ── Допоміжний метод ─────────────────────────────────────────────────────
-
+    // Допоміжний метод
     private static final int[] WEIGHTS = {-1, 5, 7, 9, 4, 6, 10, 5, 7};
 
     /** Генерує валідний ІПН на основі порядкового числа. */

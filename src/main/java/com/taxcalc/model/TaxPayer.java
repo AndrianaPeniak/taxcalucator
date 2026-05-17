@@ -32,7 +32,7 @@ public class TaxPayer {
         this.fopGroup = fopGroup != null ? fopGroup : FopGroup.NONE;
     }
 
-    // ───── Getters / Setters ─────
+    // Getters / Setters
 
     public long getId() { return id; }
     public void setId(long id) { this.id = id; }

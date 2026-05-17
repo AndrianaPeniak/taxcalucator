@@ -624,3 +624,61 @@ java.nio.file.NoSuchFileException: /nonexistent/dir/x.csv
 2026-05-17 11:21:28.214 [main] INFO  TaxCalculator - Розрахунок податків для: Іван Петренко (Загальна система / Не ФОП)
 2026-05-17 11:21:28.214 [main] INFO  TaxCalculator - Загальна сума податків: 13800.00 грн (2 записів)
 2026-05-17 11:21:28.217 [main] INFO  TaxCalculator - Оновлення платника id=1
+2026-05-17 12:04:17.961 [JavaFX-Launcher] INFO  TaxCalculator - Ініціалізація застосунку...
+2026-05-17 12:04:18.218 [JavaFX-Launcher] INFO  TaxCalculator - Підключення до БД встановлено: jdbc:sqlite:taxcalc.db
+2026-05-17 12:04:18.221 [JavaFX-Launcher] INFO  TaxCalculator - Схему БД ініціалізовано (або вже існує).
+2026-05-17 12:04:18.619 [JavaFX Application Thread] INFO  TaxCalculator - Головне вікно відкрито.
+2026-05-17 12:06:40.363 [JavaFX Application Thread] INFO  TaxCalculator - Створення платника: Ферстапенко Максим Йосипович
+2026-05-17 12:06:40.369 [JavaFX Application Thread] INFO  TaxCalculator - Платника збережено: Ферстапенко Максим Йосипович (id=1)
+2026-05-17 12:06:40.370 [JavaFX Application Thread] INFO  TaxCalculator - Обрано платника: Ферстапенко Максим Йосипович
+2026-05-17 12:06:40.371 [JavaFX Application Thread] INFO  TaxCalculator - Розрахунок податків для: Ферстапенко Максим Йосипович (Загальна система / Не ФОП)
+2026-05-17 12:06:40.374 [JavaFX Application Thread] INFO  TaxCalculator - Загальна сума податків: 0.00 грн (0 записів)
+2026-05-17 12:06:59.903 [JavaFX Application Thread] INFO  TaxCalculator - Дохід збережено: тип=Дохід ФОП (КВЕД: 18.11), сума=100000.0
+2026-05-17 12:06:59.907 [JavaFX Application Thread] INFO  TaxCalculator - Розрахунок податків для: Ферстапенко Максим Йосипович (Загальна система / Не ФОП)
+2026-05-17 12:06:59.908 [JavaFX Application Thread] INFO  TaxCalculator - Загальна сума податків: 23000.00 грн (1 записів)
+2026-05-17 12:07:17.500 [JavaFX Application Thread] INFO  TaxCalculator - Дохід збережено: тип=Переказ з-за кордону, сума=10000.0
+2026-05-17 12:07:17.501 [JavaFX Application Thread] INFO  TaxCalculator - Розрахунок податків для: Ферстапенко Максим Йосипович (Загальна система / Не ФОП)
+2026-05-17 12:07:17.502 [JavaFX Application Thread] INFO  TaxCalculator - Загальна сума податків: 25300.00 грн (2 записів)
+2026-05-17 12:07:52.745 [JavaFX Application Thread] INFO  TaxCalculator - Створення платника: Рудий Юрій Степанович
+2026-05-17 12:07:52.747 [JavaFX Application Thread] INFO  TaxCalculator - Платника збережено: Рудий Юрій Степанович (id=2)
+2026-05-17 12:07:52.748 [JavaFX Application Thread] INFO  TaxCalculator - Обрано платника: Ферстапенко Максим Йосипович
+2026-05-17 12:07:52.749 [JavaFX Application Thread] INFO  TaxCalculator - Розрахунок податків для: Ферстапенко Максим Йосипович (Загальна система / Не ФОП)
+2026-05-17 12:07:52.750 [JavaFX Application Thread] INFO  TaxCalculator - Загальна сума податків: 25300.00 грн (2 записів)
+2026-05-17 12:07:52.751 [JavaFX Application Thread] INFO  TaxCalculator - Обрано платника: Рудий Юрій Степанович
+2026-05-17 12:07:52.751 [JavaFX Application Thread] INFO  TaxCalculator - Розрахунок податків для: Рудий Юрій Степанович (2-а група ФОП)
+2026-05-17 12:07:52.752 [JavaFX Application Thread] INFO  TaxCalculator - Загальна сума податків: 0.00 грн (0 записів)
+2026-05-17 12:08:04.282 [JavaFX Application Thread] INFO  TaxCalculator - Дохід збережено: тип=Авторська винагорода (роялті), сума=40000.0
+2026-05-17 12:08:04.284 [JavaFX Application Thread] INFO  TaxCalculator - Розрахунок податків для: Рудий Юрій Степанович (2-а група ФОП)
+2026-05-17 12:08:04.284 [JavaFX Application Thread] INFO  TaxCalculator - Загальна сума податків: 5520.00 грн (1 записів)
+2026-05-17 12:08:18.711 [JavaFX Application Thread] INFO  TaxCalculator - Дохід збережено: тип=Подарунок (LEGAL_ENTITY_OR_NON_RESIDENT), сума=50000.0
+2026-05-17 12:08:18.712 [JavaFX Application Thread] INFO  TaxCalculator - Розрахунок податків для: Рудий Юрій Степанович (2-а група ФОП)
+2026-05-17 12:08:18.713 [JavaFX Application Thread] INFO  TaxCalculator - Загальна сума податків: 10320.00 грн (2 записів)
+2026-05-17 12:08:30.532 [JavaFX Application Thread] INFO  TaxCalculator - Розрахунок податків для: Рудий Юрій Степанович (2-а група ФОП)
+2026-05-17 12:08:30.533 [JavaFX Application Thread] INFO  TaxCalculator - Загальна сума податків: 10320.00 грн (2 записів)
+2026-05-17 12:09:27.675 [JavaFX Application Thread] INFO  TaxCalculator - Застосунок завершує роботу.
+2026-05-17 12:09:27.677 [JavaFX Application Thread] INFO  TaxCalculator - Підключення до БД закрито.
+2026-05-17 12:09:32.687 [JavaFX-Launcher] INFO  TaxCalculator - Ініціалізація застосунку...
+2026-05-17 12:09:32.933 [JavaFX-Launcher] INFO  TaxCalculator - Підключення до БД встановлено: jdbc:sqlite:taxcalc.db
+2026-05-17 12:09:32.936 [JavaFX-Launcher] INFO  TaxCalculator - Схему БД ініціалізовано (або вже існує).
+2026-05-17 12:09:33.310 [JavaFX Application Thread] INFO  TaxCalculator - Головне вікно відкрито.
+2026-05-17 12:09:40.437 [JavaFX Application Thread] INFO  TaxCalculator - Застосунок завершує роботу.
+2026-05-17 12:09:40.437 [JavaFX Application Thread] INFO  TaxCalculator - Підключення до БД закрито.
+2026-05-17 12:12:55.324 [JavaFX-Launcher] INFO  TaxCalculator - Ініціалізація застосунку...
+2026-05-17 12:12:55.574 [JavaFX-Launcher] INFO  TaxCalculator - Підключення до БД встановлено: jdbc:sqlite:taxcalc.db
+2026-05-17 12:12:55.577 [JavaFX-Launcher] INFO  TaxCalculator - Схему БД ініціалізовано (або вже існує).
+2026-05-17 12:12:55.938 [JavaFX Application Thread] INFO  TaxCalculator - Головне вікно відкрито.
+2026-05-17 12:13:01.958 [JavaFX Application Thread] INFO  TaxCalculator - Обрано платника: Рудий Юрій Степанович
+2026-05-17 12:13:01.967 [JavaFX Application Thread] INFO  TaxCalculator - Розрахунок податків для: Рудий Юрій Степанович (2-а група ФОП)
+2026-05-17 12:13:01.970 [JavaFX Application Thread] INFO  TaxCalculator - Загальна сума податків: 10320.00 грн (2 записів)
+2026-05-17 12:13:25.054 [JavaFX Application Thread] INFO  TaxCalculator - Дохід збережено: тип=Переказ з-за кордону, сума=70000.0
+2026-05-17 12:13:25.054 [JavaFX Application Thread] INFO  TaxCalculator - Розрахунок податків для: Рудий Юрій Степанович (2-а група ФОП)
+2026-05-17 12:13:25.055 [JavaFX Application Thread] INFO  TaxCalculator - Загальна сума податків: 26420.00 грн (3 записів)
+2026-05-17 12:13:42.421 [JavaFX Application Thread] INFO  TaxCalculator - Застосунок завершує роботу.
+2026-05-17 12:13:42.422 [JavaFX Application Thread] INFO  TaxCalculator - Підключення до БД закрито.
+2026-05-17 12:40:20.917 [JavaFX-Launcher] INFO  TaxCalculator - Ініціалізація застосунку...
+2026-05-17 12:40:21.410 [JavaFX-Launcher] INFO  TaxCalculator - Підключення до БД встановлено: jdbc:sqlite:taxcalc.db
+2026-05-17 12:40:21.415 [JavaFX-Launcher] INFO  TaxCalculator - Схему БД ініціалізовано (або вже існує).
+2026-05-17 12:40:21.813 [JavaFX Application Thread] INFO  TaxCalculator - Головне вікно відкрито.
+2026-05-17 12:40:40.798 [JavaFX Application Thread] INFO  TaxCalculator - Обрано платника: Ферстапенко Максим Йосипович
+2026-05-17 12:40:40.805 [JavaFX Application Thread] INFO  TaxCalculator - Розрахунок податків для: Ферстапенко Максим Йосипович (Загальна система / Не ФОП)
+2026-05-17 12:40:40.808 [JavaFX Application Thread] INFO  TaxCalculator - Загальна сума податків: 25300.00 грн (2 записів)

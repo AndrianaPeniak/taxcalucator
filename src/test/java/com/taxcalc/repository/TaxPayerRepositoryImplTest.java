@@ -27,8 +27,7 @@ class TaxPayerRepositoryImplTest {
         return new TaxPayer("Іван Петренко", taxId, 1, false, FopGroup.NONE);
     }
 
-    // ── save ──────────────────────────────────────────────────────────────────
-
+    // save
     @Test
     void save_newPayer_assignsId() {
         TaxPayer saved = repository.save(sample("1234567899"));
@@ -48,8 +47,7 @@ class TaxPayerRepositoryImplTest {
         assertEquals(FopGroup.GROUP_3, loaded.getFopGroup());
     }
 
-    // ── update ────────────────────────────────────────────────────────────────
-
+    // update
     @Test
     void update_existingPayer_changesFields() {
         TaxPayer payer = repository.save(sample("1234567899"));
@@ -62,8 +60,7 @@ class TaxPayerRepositoryImplTest {
         assertEquals(5, updated.getChildrenCount());
     }
 
-    // ── deleteById ────────────────────────────────────────────────────────────
-
+    // deleteById
     @Test
     void deleteById_existingPayer_removesFromDb() {
         TaxPayer payer = repository.save(sample("1234567899"));
@@ -71,15 +68,13 @@ class TaxPayerRepositoryImplTest {
         assertTrue(repository.findById(payer.getId()).isEmpty());
     }
 
-    // ── findById ──────────────────────────────────────────────────────────────
-
+    // findById
     @Test
     void findById_notExisting_returnsEmpty() {
         assertTrue(repository.findById(9999L).isEmpty());
     }
 
-    // ── findByTaxId ───────────────────────────────────────────────────────────
-
+    // findByTaxId
     @Test
     void findByTaxId_existing_returnsCorrect() {
         repository.save(sample("1234567899"));
@@ -93,8 +88,7 @@ class TaxPayerRepositoryImplTest {
         assertTrue(repository.findByTaxId("0000000000").isEmpty());
     }
 
-    // ── findAll ───────────────────────────────────────────────────────────────
-
+    // findAll
     @Test
     void findAll_multiplePayers_returnsAll() {
         repository.save(sample("1112223335"));

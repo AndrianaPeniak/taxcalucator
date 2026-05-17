@@ -11,7 +11,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 /**
- * Точка входу в JavaFX-застосунок «Калькулятор податків фізичної особи».
+ * Точка входу в застосунок «Калькулятор податків фізичної особи».
  */
 public class TaxCalculatorApp extends Application {
 

@@ -16,13 +16,13 @@ import java.time.LocalDate;
  */
 public class IncomeDialogController {
 
-    // ── Загальні поля ─────────────────────────────────────────────────────────
+    // Загальні поля
     @FXML private ComboBox<String>  cbIncomeType;
     @FXML private TextField         tfAmount;
     @FXML private DatePicker        dpDate;
     @FXML private TextField         tfDescription;
 
-    // ── Специфічні поля (показуються/ховаються) ───────────────────────────────
+    // Специфічні поля
     @FXML private GridPane          paneSpecific;
     @FXML private CheckBox          cbPrimaryEmployment;   // SalaryIncome
     @FXML private ComboBox<String>  cbDonorRelation;       // GiftIncome
@@ -102,13 +102,13 @@ public class IncomeDialogController {
     public boolean isSaved()    { return saved; }
     public Income  getIncome()  { return resultIncome; }
 
-    // ── Приватні методи ────────────────────────────────────────────────────────
+    // Приватні методи
 
     private void updateSpecificFields() {
         String type = cbIncomeType.getValue();
         if (type == null) return;
 
-        // Скидаємо видимість усіх специфічних полів
+        // налаштування видимісті усіх специфічних полів
         cbPrimaryEmployment.setVisible(false);
         cbDonorRelation.setVisible(false);
         cbFromRelative.setVisible(false);
@@ -183,7 +183,7 @@ public class IncomeDialogController {
         tfAmount.setText(String.valueOf(inc.getAmount()));
         dpDate.setValue(inc.getDate());
         tfDescription.setText(inc.getDescription());
-        // Тип вибирається автоматично по класу
+        // тип автоматично по класу
         if (inc instanceof SalaryIncome s) {
             cbIncomeType.setValue("Зарплата");
             cbPrimaryEmployment.setSelected(s.isPrimaryEmployment());

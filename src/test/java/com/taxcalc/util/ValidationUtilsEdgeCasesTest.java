@@ -26,7 +26,6 @@ class ValidationUtilsEdgeCasesTest {
 
     @Test
     void validateTaxPayer_negativeChildren_returnsError() throws Exception {
-        // setChildrenCount кидає виняток — обходимо через рефлексію
         TaxPayer payer = new TaxPayer("Іван Петренко", "1234567899", 0, false, FopGroup.NONE);
         var field = TaxPayer.class.getDeclaredField("childrenCount");
         field.setAccessible(true);

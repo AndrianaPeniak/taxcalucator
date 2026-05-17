@@ -14,8 +14,6 @@ class IncomeTypeMapperEdgeCasesTest {
 
     private static final LocalDate NOW = LocalDate.now();
 
-    // ── toDbType — типи майна ─────────────────────────────────────────────────
-
     @Test
     void toDbType_propertySaleRealEstate_returnsCorrectConstant() {
         PropertySaleIncome inc = new PropertySaleIncome(
@@ -49,8 +47,6 @@ class IncomeTypeMapperEdgeCasesTest {
                 IncomeTypeMapper.toDbType(new FinancialAidIncome(1_000, NOW, "d")));
     }
 
-    // ── fromDbRow — тип майна зберігається і відновлюється правильно ──────────
-
     @Test
     void fromDbRow_propertySaleRealEstate_saleNumber2_correctTax() {
         Income inc = IncomeTypeMapper.fromDbRow(
@@ -80,8 +76,6 @@ class IncomeTypeMapperEdgeCasesTest {
                 ((PropertySaleIncome) inc).getPropertyType());
     }
 
-    // ── fromDbRow — зворотна сумісність зі старим PROPERTY_SALE ──────────────
-
     @Test
     void fromDbRow_legacyPropertySale_noVehicleYear_defaultsToRealEstate() {
         Income inc = IncomeTypeMapper.fromDbRow(
@@ -99,8 +93,6 @@ class IncomeTypeMapperEdgeCasesTest {
         assertEquals(PropertySaleIncome.PropertyType.VEHICLE,
                 ((PropertySaleIncome) inc).getPropertyType());
     }
-
-    // ── fromDbRow — Gift граничні випадки ─────────────────────────────────────
 
     @Test
     void fromDbRow_gift_legalEntity_setsCorrectRelation() {
@@ -120,8 +112,6 @@ class IncomeTypeMapperEdgeCasesTest {
                 ((GiftIncome) inc).getDonorRelation());
     }
 
-    // ── fromDbRow — ForeignTransfer null description ──────────────────────────
-
     @Test
     void fromDbRow_foreignTransfer_nullDescription_notRelative() {
         Income inc = IncomeTypeMapper.fromDbRow(
@@ -129,8 +119,6 @@ class IncomeTypeMapperEdgeCasesTest {
         assertInstanceOf(ForeignTransferIncome.class, inc);
         assertFalse(((ForeignTransferIncome) inc).isFromFirstDegreeRelative());
     }
-
-    // ── fromDbRow — VehicleTax ────────────────────────────────────────────────
 
     @Test
     void fromDbRow_vehicleTax_setsCorrectYear() {

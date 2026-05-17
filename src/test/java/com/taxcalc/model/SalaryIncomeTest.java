@@ -37,7 +37,6 @@ class SalaryIncomeTest {
 
     @Test
     void calculateTax_incomeBelowSocialBenefitLimit_appliesBenefit() {
-        // Дохід нижче ліміту ПСП — застосовується пільга
         SalaryIncome income = new SalaryIncome(5_000, LocalDate.now(), "Зарплата", true);
         double expectedTaxable = Math.max(0, 5_000 - TaxConstants.SOCIAL_BENEFIT_BASE);
         double expected = expectedTaxable * TaxConstants.INCOME_TAX_RATE;

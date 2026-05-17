@@ -25,8 +25,7 @@ class IncomeDialogControllerTest {
         payer = new TaxPayer("Тест Платник", "1234567899", 0, false, FopGroup.NONE);
     }
 
-    // ── Початковий стан ───────────────────────────────────────────────────────
-
+    // Початковий стан
     @Test
     void initialState_isSavedFalse() {
         assertFalse(controller.isSaved());
@@ -36,8 +35,6 @@ class IncomeDialogControllerTest {
     void initialState_getIncomeNull() {
         assertNull(controller.getIncome());
     }
-
-    // ── setContext — не кидає виняток ─────────────────────────────────────────
 
     @Test
     void setContext_nullIncome_noException() {
@@ -49,8 +46,7 @@ class IncomeDialogControllerTest {
         assertNotNull(controller);
     }
 
-    // ── Валідація суми — перевіряємо логіку parseDouble ──────────────────────
-
+    // Валідація суми
     @Test
     void amountParsing_validPositive_succeeds() {
         assertDoesNotThrow(() -> {
@@ -74,8 +70,6 @@ class IncomeDialogControllerTest {
     void amountParsing_empty_throwsException() {
         assertThrows(NumberFormatException.class, () -> Double.parseDouble(""));
     }
-
-    // ── Income побудова — перевіряємо всі типи що buildIncome повертає ─────────
 
     @Test
     void salaryIncome_primaryEmployment_correctType() {
@@ -185,8 +179,7 @@ class IncomeDialogControllerTest {
         assertEquals(0.0, vt.calculateTax(payer), 0.01);
     }
 
-    // ── FopValidatorService — перевірка КВЕД ──────────────────────────────────
-
+    // FopValidatorService — перевірка КВЕД
     @Test
     void fopValidator_allowedKved_itServices() {
         FopValidatorService validator = new FopValidatorService();

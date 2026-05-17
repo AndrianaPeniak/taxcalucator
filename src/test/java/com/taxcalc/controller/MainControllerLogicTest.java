@@ -44,8 +44,7 @@ class MainControllerLogicTest {
         payer.setId(1L);
     }
 
-    // ── Отримання списку платників ────────────────────────────────────────────
-
+    // Отримання списку платників
     @Test
     void getAllPayers_empty_returnsEmpty() {
         when(payerRepo.findAll()).thenReturn(List.of());
@@ -61,8 +60,7 @@ class MainControllerLogicTest {
         assertEquals("Іван Петренко", result.get(0).getFullName());
     }
 
-    // ── Повний цикл розрахунку ────────────────────────────────────────────────
-
+    // Повний цикл розрахунку
     @Test
     void calculateTaxes_salaryIncome_correctTotals() {
         SalaryIncome salary = new SalaryIncome(60_000, LocalDate.now(), "ЗП", true);
@@ -105,8 +103,7 @@ class MainControllerLogicTest {
         });
     }
 
-    // ── Сортування ────────────────────────────────────────────────────────────
-
+    // Сортування
     @Test
     void sortByTaxDesc_largestFirst() {
         List<TaxSummary> summaries = buildSummaries(10_000, 50_000, 30_000);
@@ -127,8 +124,7 @@ class MainControllerLogicTest {
         }
     }
 
-    // ── Фільтрація ────────────────────────────────────────────────────────────
-
+    // Фільтрація
     @Test
     void filterByTaxRange_returnsOnlyMatching() {
         List<TaxSummary> summaries = buildSummaries(5_000, 50_000, 100_000);
@@ -165,8 +161,7 @@ class MainControllerLogicTest {
         assertTrue(filtered.isEmpty());
     }
 
-    // ── CRUD платників ────────────────────────────────────────────────────────
-
+    // CRUD платників
     @Test
     void createPayer_callsSave() {
         when(payerRepo.save(any())).thenReturn(payer);
@@ -198,8 +193,7 @@ class MainControllerLogicTest {
         assertTrue(service.findPayerById(99L).isEmpty());
     }
 
-    // ── CRUD доходів ──────────────────────────────────────────────────────────
-
+    // CRUD доходів
     @Test
     void addIncome_setsPayerId_andCallsSave() {
         SalaryIncome income = new SalaryIncome(50_000, LocalDate.now(), "ЗП", true);
@@ -223,8 +217,7 @@ class MainControllerLogicTest {
         assertEquals(1, service.getIncomesForPayer(1L).size());
     }
 
-    // ── Допоміжний метод ─────────────────────────────────────────────────────
-
+    // Допоміжний метод
     private List<TaxSummary> buildSummaries(double... amounts) {
         return java.util.Arrays.stream(amounts).mapToObj(amount -> {
             SalaryIncome inc = new SalaryIncome(amount, LocalDate.now(), "ЗП", true);

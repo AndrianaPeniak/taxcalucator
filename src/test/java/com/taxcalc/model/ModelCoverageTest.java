@@ -16,8 +16,7 @@ class ModelCoverageTest {
     private static final TaxPayer PAYER =
             new TaxPayer("Тест", "1234567899", 0, false, FopGroup.NONE);
 
-    // ── TaxSummary ────────────────────────────────────────────────────────────
-
+    // TaxSummary
     @Test
     void taxSummary_getters_returnCorrectValues() {
         SalaryIncome income = new SalaryIncome(50_000, NOW, "ЗП", true);
@@ -31,8 +30,7 @@ class ModelCoverageTest {
         assertNotNull(s.toString());
     }
 
-    // ── Income base class ─────────────────────────────────────────────────────
-
+    // Income base class
     @Test
     void income_settersAndGetters_work() {
         SalaryIncome inc = new SalaryIncome();
@@ -90,8 +88,7 @@ class ModelCoverageTest {
         assertEquals(a.hashCode(), b.hashCode());
     }
 
-    // ── PropertySaleIncome ────────────────────────────────────────────────────
-
+    // PropertySaleIncome
     @Test
     void propertySaleIncome_settersGetters_work() {
         PropertySaleIncome inc = new PropertySaleIncome();
@@ -137,8 +134,7 @@ class ModelCoverageTest {
         assertTrue(name.contains("1"));
     }
 
-    // ── VehicleTax ────────────────────────────────────────────────────────────
-
+    // VehicleTax
     @Test
     void vehicleTax_settersGetters_work() {
         VehicleTax vt = new VehicleTax();
@@ -163,8 +159,7 @@ class ModelCoverageTest {
         assertEquals(0.0, vt.calculateTax(exempt), 0.01);
     }
 
-    // ── GiftIncome ────────────────────────────────────────────────────────────
-
+    // GiftIncome
     @Test
     void giftIncome_settersGetters_work() {
         GiftIncome inc = new GiftIncome();
@@ -176,7 +171,6 @@ class ModelCoverageTest {
     void giftIncome_belowLimit_otherIndividual_zeroTax() {
         GiftIncome inc = new GiftIncome(500, NOW, "Подарунок",
                 GiftIncome.DonorRelation.OTHER_INDIVIDUAL);
-        // Сума менша за ліміт — нуль
         assertEquals(0.0, inc.calculateTax(PAYER), 0.01);
     }
 
@@ -188,8 +182,7 @@ class ModelCoverageTest {
         assertEquals(0.0, inc.calculateMilitaryTax(exempt), 0.01);
     }
 
-    // ── ForeignTransferIncome ─────────────────────────────────────────────────
-
+    // ForeignTransferIncome
     @Test
     void foreignTransfer_setterGetter_work() {
         ForeignTransferIncome inc = new ForeignTransferIncome();
@@ -204,8 +197,7 @@ class ModelCoverageTest {
         assertFalse(inc.getIncomeTypeName().contains("родича"));
     }
 
-    // ── FinancialAidIncome ────────────────────────────────────────────────────
-
+    // FinancialAidIncome
     @Test
     void financialAid_defaultConstructor_works() {
         FinancialAidIncome inc = new FinancialAidIncome();
@@ -214,8 +206,7 @@ class ModelCoverageTest {
         assertNotNull(inc.getIncomeTypeName());
     }
 
-    // ── RoyaltyIncome ─────────────────────────────────────────────────────────
-
+    // RoyaltyIncome
     @Test
     void royaltyIncome_setterGetter_work() {
         RoyaltyIncome inc = new RoyaltyIncome(10_000, NOW, "desc");
@@ -229,8 +220,7 @@ class ModelCoverageTest {
         assertEquals(TaxConstants.ROYALTY_EXPENSE_RATIO, inc.getExpenseRatio(), 0.001);
     }
 
-    // ── SalaryIncome ──────────────────────────────────────────────────────────
-
+    // SalaryIncome
     @Test
     void salaryIncome_defaultConstructor_works() {
         SalaryIncome inc = new SalaryIncome();
@@ -238,8 +228,7 @@ class ModelCoverageTest {
         assertFalse(inc.isPrimaryEmployment());
     }
 
-    // ── FopIncome ─────────────────────────────────────────────────────────────
-
+    // FopIncome
     @Test
     void fopIncome_defaultConstructor_works() {
         FopIncome inc = new FopIncome();
@@ -247,8 +236,7 @@ class ModelCoverageTest {
         assertEquals("62.01", inc.getKvedCode());
     }
 
-    // ── TaxPayer ──────────────────────────────────────────────────────────────
-
+    // TaxPayer
     @Test
     void taxPayer_setTaxId_works() {
         TaxPayer p = new TaxPayer();
@@ -268,8 +256,7 @@ class ModelCoverageTest {
         assertEquals(p, p);
     }
 
-    // ── FopGroup ──────────────────────────────────────────────────────────────
-
+    // FopGroup
     @Test
     void fopGroup_allValues_haveDisplayName() {
         for (FopGroup g : FopGroup.values()) {

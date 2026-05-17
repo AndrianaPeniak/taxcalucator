@@ -45,8 +45,7 @@ class TaxPayerServiceEdgeCasesTest {
                 inc.calculateTax(payer), inc.calculateMilitaryTax(payer));
     }
 
-    // ── sortByTaxAsc ──────────────────────────────────────────────────────────
-
+    // sortByTaxAsc
     @Test
     void sortByTaxAsc_returnsAscendingOrder() {
         List<TaxSummary> unsorted = List.of(
@@ -60,8 +59,7 @@ class TaxPayerServiceEdgeCasesTest {
         }
     }
 
-    // ── filterByIncomeType ────────────────────────────────────────────────────
-
+    // filterByIncomeType
     @Test
     void filterByIncomeType_keyword_returnsMatching() {
         List<TaxSummary> summaries = List.of(
@@ -78,8 +76,7 @@ class TaxPayerServiceEdgeCasesTest {
         assertTrue(service.filterByIncomeType(summaries, "НесправжнійТип").isEmpty());
     }
 
-    // ── validateIncome — від'ємна сума ────────────────────────────────────────
-
+    // validateIncome
     @Test
     void addIncome_negativeAmount_throwsInvalidIncomeException() {
         // Income з від'ємною сумою через рефлексію — але setAmount сам кидає виняток
@@ -88,16 +85,14 @@ class TaxPayerServiceEdgeCasesTest {
                 () -> service.addIncome(1L, null));
     }
 
-    // ── getAllPayers ───────────────────────────────────────────────────────────
-
+    // getAllPayers
     @Test
     void getAllPayers_empty_returnsEmptyList() {
         when(payerRepo.findAll()).thenReturn(List.of());
         assertTrue(service.getAllPayers().isEmpty());
     }
 
-    // ── filterByTaxRange ──────────────────────────────────────────────────────
-
+    // filterByTaxRange
     @Test
     void filterByTaxRange_minEqualsMax_returnsBoundary() {
         TaxSummary s = makeSummary(50_000);
@@ -106,8 +101,7 @@ class TaxPayerServiceEdgeCasesTest {
         assertEquals(1, result.size());
     }
 
-    // ── calculateTaxesForPayer — пільговик ────────────────────────────────────
-
+    // calculateTaxesForPayer
     @Test
     void calculateTaxesForPayer_exemptPayer_allZeroTaxes() {
         TaxPayer exempt = new TaxPayer("Пільговик", "3256789126", 0, true, FopGroup.NONE);
@@ -124,8 +118,7 @@ class TaxPayerServiceEdgeCasesTest {
         });
     }
 
-    // ── updateIncome ──────────────────────────────────────────────────────────
-
+    // updateIncome
     @Test
     void updateIncome_valid_callsRepository() {
         SalaryIncome income = new SalaryIncome(50_000, LocalDate.now(), "ЗП", true);

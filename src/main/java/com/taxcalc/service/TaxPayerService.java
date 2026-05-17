@@ -41,8 +41,7 @@ public class TaxPayerService {
         this.filterSort  = filterSort;
     }
 
-    // ── Платники ──────────────────────────────────────────────────────────────
-
+    // Платники
     public TaxPayer createPayer(TaxPayer payer) {
         log.info("Створення платника: {}", payer.getFullName());
         return payerRepo.save(payer);
@@ -66,8 +65,7 @@ public class TaxPayerService {
         return payerRepo.findAll();
     }
 
-    // ── Доходи ────────────────────────────────────────────────────────────────
-
+    // Доходи
     public Income addIncome(long payerId, Income income) {
         validateIncome(income);
         income.setPayerId(payerId);
@@ -87,7 +85,7 @@ public class TaxPayerService {
         return incomeRepo.findAllByPayerId(payerId);
     }
 
-    // ── Розрахунки ────────────────────────────────────────────────────────────
+    // Розрахунки
 
     /**
      * Розраховує та повертає зведення податків для обраного платника.
@@ -115,8 +113,7 @@ public class TaxPayerService {
         return filterSort.findByIncomeType(summaries, keyword);
     }
 
-    // ── Приватні ─────────────────────────────────────────────────────────────
-
+    // Приватні
     private void validateIncome(Income income) {
         if (income == null) throw new InvalidIncomeException("Дохід не може бути null.");
         if (income.getAmount() < 0) throw new InvalidIncomeException("Сума доходу не може бути від'ємною.");

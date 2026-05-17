@@ -36,7 +36,7 @@ class TaxFilterAndSortServiceTest {
         return new TaxSummary(income, tax, mil);
     }
 
-    // ── Сортування ────────────────────────────────────────────────────────────
+    // Сортування
 
     @Test
     void sortTaxesByAmountDesc_orderIsDescending() {
@@ -61,7 +61,7 @@ class TaxFilterAndSortServiceTest {
         assertEquals(original.size(), summaries.size());
     }
 
-    // ── Фільтрація за діапазоном ──────────────────────────────────────────────
+    // Фільтрація за діапазоном
 
     @Test
     void findTaxesByRange_returnsOnlyInRange() {
@@ -90,8 +90,7 @@ class TaxFilterAndSortServiceTest {
                 () -> service.findTaxesByRange(summaries, 1000, 500));
     }
 
-    // ── Фільтрація за типом ───────────────────────────────────────────────────
-
+    // Фільтрація за типом
     @Test
     void findByIncomeType_keyword_returnsMatching() {
         // SalaryIncome.getIncomeTypeName() = "Заробітна плата (...)" — шукаємо "Заробітна"

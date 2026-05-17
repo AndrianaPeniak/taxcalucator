@@ -25,10 +25,10 @@ import java.util.List;
  */
 public class MainController {
 
-    // ── FXML: список платників ────────────────────────────────────────────────
+    // FXML список платників
     @FXML private ListView<TaxPayer>       payerListView;
 
-    // ── FXML: таблиця зведення податків ──────────────────────────────────────
+    // FXML таблиця зведення податків
     @FXML private TableView<TaxSummary>    taxTable;
     @FXML private TableColumn<TaxSummary, String>  colType;
     @FXML private TableColumn<TaxSummary, Double>  colAmount;
@@ -36,27 +36,26 @@ public class MainController {
     @FXML private TableColumn<TaxSummary, Double>  colMilitaryTax;
     @FXML private TableColumn<TaxSummary, Double>  colTotal;
 
-    // ── FXML: підсумки ────────────────────────────────────────────────────────
+    // FXML підсумки
     @FXML private Label lblTotalIncomeTax;
     @FXML private Label lblTotalMilitary;
     @FXML private Label lblGrandTotal;
     @FXML private Label lblNetIncome;
 
-    // ── FXML: фільтр/пошук ───────────────────────────────────────────────────
+    // FXML фільтр/пошук
     @FXML private TextField  tfMinTax;
     @FXML private TextField  tfMaxTax;
     @FXML private TextField  tfTypeKeyword;
     @FXML private ComboBox<String> cbSortOrder;
 
-    // ── Стан ─────────────────────────────────────────────────────────────────
+    // Стан
     private final TaxPayerService service = new TaxPayerService();
     private static final AppLogger log = AppLogger.getInstance();
 
     private ObservableList<TaxPayer> payerItems;
     private List<TaxSummary> currentSummaries;
 
-    // ── Ініціалізація ─────────────────────────────────────────────────────────
-
+    // Ініціалізація
     @FXML
     public void initialize() {
         setupTable();
@@ -69,8 +68,7 @@ public class MainController {
                 });
     }
 
-    // ── Платники ──────────────────────────────────────────────────────────────
-
+    // Платники
     @FXML
     private void onAddPayer() {
         openPayerDialog(null);
@@ -95,8 +93,7 @@ public class MainController {
         }
     }
 
-    // ── Доходи ────────────────────────────────────────────────────────────────
-
+    // Доходи
     @FXML
     private void onAddIncome() {
         TaxPayer selected = payerListView.getSelectionModel().getSelectedItem();
@@ -114,8 +111,7 @@ public class MainController {
         }
     }
 
-    // ── Розрахунок та фільтрація ──────────────────────────────────────────────
-
+    // Розрахунок та фільтрація
     @FXML
     private void onCalculate() {
         TaxPayer selected = payerListView.getSelectionModel().getSelectedItem();
@@ -178,8 +174,7 @@ public class MainController {
         }
     }
 
-    // ── Приватні методи ────────────────────────────────────────────────────────
-
+    // Приватні методи
     private void loadPayers() {
         payerItems = FXCollections.observableArrayList(service.getAllPayers());
         payerListView.setItems(payerItems);
@@ -280,7 +275,7 @@ public class MainController {
                     service.updatePayer(payer);
                 }
                 loadPayers();
-                // Виділяємо щойно збереженого платника у списку
+                // виділення щойно збереженого платника у списку
                 payerListView.getItems().stream()
                         .filter(p -> p.getTaxId().equals(payer.getTaxId()))
                         .findFirst()

@@ -11,12 +11,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ValidationUtilsTest {
 
-    // Набір гарантовано валідних ІПН (перевірені алгоритмом ДПС)
     private static final String VALID_IPN_1 = "1234567899";
     private static final String VALID_IPN_2 = "3256789126";
     private static final String VALID_IPN_3 = "1111111118";
 
-    // ── ІПН ──────────────────────────────────────────────────────────────────
+    // ІПН
 
     @Test
     void isValidTaxId_validIpn1_true() {
@@ -71,7 +70,7 @@ class ValidationUtilsTest {
                 () -> ValidationUtils.requireValidTaxId("1234567890")); // невалідна контрольна (check=9, last=0)
     }
 
-    // ── Суми ─────────────────────────────────────────────────────────────────
+    // Суми
 
     @Test
     void requireNonNegativeAmount_zero_noException() {
@@ -100,7 +99,7 @@ class ValidationUtilsTest {
         assertDoesNotThrow(() -> ValidationUtils.requirePositiveAmount(0.01, "amount"));
     }
 
-    // ── Платник ───────────────────────────────────────────────────────────────
+    // Платник
 
     @Test
     void validateTaxPayer_valid_emptyErrors() {
@@ -150,7 +149,7 @@ class ValidationUtilsTest {
                 () -> ValidationUtils.requireValidTaxPayer(payer));
     }
 
-    // ── Загальні ─────────────────────────────────────────────────────────────
+    // Загальні
 
     @Test
     void requireNonBlank_valid_noException() {

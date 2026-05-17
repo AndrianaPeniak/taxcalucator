@@ -11,8 +11,6 @@ class IncomeTypeMapperTest {
 
     private static final LocalDate NOW = LocalDate.now();
 
-    // ── toDbType ──────────────────────────────────────────────────────────────
-
     @Test
     void toDbType_primarySalary_returnsSalaryPrimary() {
         assertEquals(IncomeTypeMapper.SALARY_PRIMARY,
@@ -82,8 +80,6 @@ class IncomeTypeMapperTest {
                 IncomeTypeMapper.toDbType(new PropertySaleIncome(1, NOW, "",
                         PropertySaleIncome.PropertyType.OTHER, 1)));
     }
-
-    // ── fromDbRow ─────────────────────────────────────────────────────────────
 
     @Test
     void fromDbRow_salaryPrimary_returnsSalaryIncome() {

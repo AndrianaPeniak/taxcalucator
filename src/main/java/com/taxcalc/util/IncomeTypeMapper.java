@@ -14,7 +14,6 @@ public final class IncomeTypeMapper {
     public static final String SALARY_PRIMARY          = "SALARY_PRIMARY";
     public static final String SALARY_SECONDARY        = "SALARY_SECONDARY";
     public static final String ROYALTY                 = "ROYALTY";
-    /** Застарілий код — зберігається для зворотної сумісності зі старими записами БД. */
     public static final String PROPERTY_SALE           = "PROPERTY_SALE";
     public static final String PROPERTY_SALE_REAL_ESTATE = "PROPERTY_SALE_REAL_ESTATE";
     public static final String PROPERTY_SALE_VEHICLE   = "PROPERTY_SALE_VEHICLE";
@@ -84,7 +83,6 @@ public final class IncomeTypeMapper {
                         PropertySaleIncome.PropertyType.OTHER, saleNumber);
                 yield inc;
             }
-            // Зворотна сумісність зі старими записами БД (legacy тип)
             case PROPERTY_SALE           -> buildPropertySale(amount, date, description, vehicleYear, saleNumber);
             case GIFT                    -> buildGift(amount, date, description);
             case FOREIGN_TRANSFER        -> buildForeignTransfer(amount, date, description);
@@ -96,7 +94,7 @@ public final class IncomeTypeMapper {
         };
     }
 
-    // ── Приватні фабрики ──────────────────────────────────────────────────────
+    // Приватні фабрики
 
     private static PropertySaleIncome buildPropertySale(double amount, LocalDate date,
                                                          String description,

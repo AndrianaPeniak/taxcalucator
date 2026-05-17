@@ -25,8 +25,7 @@ public class EmailService {
     private final String  adminEmail;
     private final boolean useTls;
 
-    // ── Конструктори ─────────────────────────────────────────────────────────
-
+    // Конструктори
     /** Конструктор для продакшн-використання — параметри з app.properties. */
     public EmailService() {
         Properties props = loadProperties();
@@ -74,8 +73,7 @@ public class EmailService {
         this.useTls     = useTls;
     }
 
-    // ── Публічний API ─────────────────────────────────────────────────────────
-
+    // Публічний API
     /**
      * Надсилає email адміністратору.
      *
@@ -109,8 +107,7 @@ public class EmailService {
         }
     }
 
-    // ── Приватні ─────────────────────────────────────────────────────────────
-
+    // Приватні методи
     private Properties buildSessionProperties() {
         Properties p = new Properties();
         p.put("mail.smtp.auth",             "true");
