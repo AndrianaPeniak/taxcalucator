@@ -27,10 +27,6 @@ import static org.testfx.matcher.control.LabeledMatchers.hasText;
 
 /**
  * TestFX UI-тести для головного вікна (MainView.fxml).
- *
- * ВАЖЛИВО: @Mock-поля Mockito null у @Start, бо FX Application Thread
- * запускається ДО того, як MockitoExtension ініціалізує моки.
- * Тому репозиторії ініціалізуємо вручну через Mockito.mock() у полях класу.
  */
 @ExtendWith(ApplicationExtension.class)
 class MainViewUITest {
