@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.taxcalc.service.ServiceCoverageTest" time="0.004" tests="15" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.taxcalc.service.ServiceCoverageTest" time="0.006" tests="15" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="17"/>
     <property name="javafx.runtime.version" value="21.0.1+6"/>
@@ -16,7 +16,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="UA"/>
     <property name="sun.boot.library.path" value="/opt/homebrew/Cellar/openjdk@17/17.0.19/libexec/openjdk.jdk/Contents/Home/lib"/>
-    <property name="sun.java.command" value="org.apache.maven.surefire.booter.ForkedBooter /Users/andy/Downloads/taxcal-fixed 3/target/surefire 2026-05-17T22-33-58_100-jvmRun1 surefire-20260517223358197_1tmp surefire_0-20260517223358197_2tmp"/>
+    <property name="sun.java.command" value="org.apache.maven.surefire.booter.ForkedBooter /Users/andy/Downloads/taxcal-fixed 3/target/surefire 2026-05-17T23-01-21_272-jvmRun1 surefire-20260517230121360_1tmp surefire_0-20260517230121360_2tmp"/>
     <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/Users/andy/Downloads/taxcal-fixed 3/target/test-classes:/Users/andy/.m2/repository/org/openjfx/javafx-controls/21.0.1/javafx-controls-21.0.1.jar:/Users/andy/.m2/repository/org/openjfx/javafx-graphics/21.0.1/javafx-graphics-21.0.1.jar:/Users/andy/.m2/repository/org/openjfx/javafx-base/21.0.1/javafx-base-21.0.1.jar:/Users/andy/.m2/repository/org/openjfx/javafx-fxml/21.0.1/javafx-fxml-21.0.1.jar:/Users/andy/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.1/junit-jupiter-5.10.1.jar:/Users/andy/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar:/Users/andy/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/andy/.m2/repository/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar:/Users/andy/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/andy/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.1/junit-jupiter-params-5.10.1.jar:/Users/andy/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.1/junit-jupiter-engine-5.10.1.jar:/Users/andy/.m2/repository/org/junit/platform/junit-platform-engine/1.10.1/junit-platform-engine-1.10.1.jar:/Users/andy/.m2/repository/org/mockito/mockito-junit-jupiter/5.7.0/mockito-junit-jupiter-5.7.0.jar:/Users/andy/.m2/repository/org/mockito/mockito-core/5.7.0/mockito-core-5.7.0.jar:/Users/andy/.m2/repository/net/bytebuddy/byte-buddy/1.14.9/byte-buddy-1.14.9.jar:/Users/andy/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.9/byte-buddy-agent-1.14.9.jar:/Users/andy/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/andy/.m2/repository/com/icegreen/greenmail-junit5/2.0.1/greenmail-junit5-2.0.1.jar:/Users/andy/.m2/repository/com/icegreen/greenmail/2.0.1/greenmail-2.0.1.jar:/Users/andy/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/Users/andy/.m2/repository/org/testfx/testfx-core/4.0.18/testfx-core-4.0.18.jar:/Users/andy/.m2/repository/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar:/Users/andy/.m2/repository/org/assertj/assertj-core/3.13.2/assertj-core-3.13.2.jar:/Users/andy/.m2/repository/org/osgi/org.osgi.core/6.0.0/org.osgi.core-6.0.0.jar:/Users/andy/.m2/repository/org/testfx/testfx-junit5/4.0.18/testfx-junit5-4.0.18.jar:/Users/andy/.m2/repository/org/testfx/openjfx-monocle/17.0.10/openjfx-monocle-17.0.10.jar:"/>
@@ -69,8 +69,8 @@
   </properties>
   <testcase name="generateTextReport_withEmptySummaries_noException" classname="com.taxcalc.service.ServiceCoverageTest" time="0.0"/>
   <testcase name="calculateTaxes_fopGroup2_correctFixedTax" classname="com.taxcalc.service.ServiceCoverageTest" time="0.0">
-    <system-out><![CDATA[22:39:25.726 [main] INFO  TaxCalculator - Розрахунок податків для: Тест Платник (2-а група ФОП)
-22:39:25.726 [main] INFO  TaxCalculator - Загальна сума податків: 1600.00 грн (1 записів)
+    <system-out><![CDATA[23:03:48.700 [main] INFO  TaxCalculator - Розрахунок податків для: Тест Платник (2-а група ФОП)
+23:03:48.700 [main] INFO  TaxCalculator - Загальна сума податків: 1600.00 грн (1 записів)
 ]]></system-out>
   </testcase>
   <testcase name="findByIncomeAmountExceeding_noneAbove_returnsEmpty" classname="com.taxcalc.service.ServiceCoverageTest" time="0.0"/>
@@ -78,13 +78,13 @@
   <testcase name="fopValidator_tobaccoProduction_forbidden" classname="com.taxcalc.service.ServiceCoverageTest" time="0.0"/>
   <testcase name="fopValidator_retail_allowed" classname="com.taxcalc.service.ServiceCoverageTest" time="0.0"/>
   <testcase name="calculateTaxes_fopGroup3_percentageTax" classname="com.taxcalc.service.ServiceCoverageTest" time="0.0">
-    <system-out><![CDATA[22:39:25.727 [main] INFO  TaxCalculator - Розрахунок податків для: Тест Платник (3-я група ФОП)
-22:39:25.727 [main] INFO  TaxCalculator - Загальна сума податків: 10000.00 грн (1 записів)
+    <system-out><![CDATA[23:03:48.701 [main] INFO  TaxCalculator - Розрахунок податків для: Тест Платник (3-я група ФОП)
+23:03:48.701 [main] INFO  TaxCalculator - Загальна сума податків: 10000.00 грн (1 записів)
 ]]></system-out>
   </testcase>
   <testcase name="fopValidator_postal_forbidden" classname="com.taxcalc.service.ServiceCoverageTest" time="0.0"/>
-  <testcase name="saveCsvReport_invalidPath_throwsRuntimeException(Path)" classname="com.taxcalc.service.ServiceCoverageTest" time="0.001">
-    <system-out><![CDATA[22:39:25.728 [main] ERROR TaxCalculator - Не вдалося зберегти CSV-звіт: /nonexistent/dir/x.csv
+  <testcase name="saveCsvReport_invalidPath_throwsRuntimeException(Path)" classname="com.taxcalc.service.ServiceCoverageTest" time="0.002">
+    <system-out><![CDATA[23:03:48.702 [main] ERROR TaxCalculator - Не вдалося зберегти CSV-звіт: /nonexistent/dir/x.csv
 java.nio.file.NoSuchFileException: /nonexistent/dir/x.csv
 	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
@@ -173,20 +173,20 @@ java.nio.file.NoSuchFileException: /nonexistent/dir/x.csv
 ]]></system-out>
   </testcase>
   <testcase name="sumNetIncome_isGrossMinusTaxes" classname="com.taxcalc.service.ServiceCoverageTest" time="0.001">
-    <system-out><![CDATA[22:39:25.729 [main] INFO  TaxCalculator - Розрахунок податків для: Тест Платник (Загальна система / Не ФОП)
-22:39:25.729 [main] INFO  TaxCalculator - Загальна сума податків: 11500.00 грн (1 записів)
+    <system-out><![CDATA[23:03:48.703 [main] INFO  TaxCalculator - Розрахунок податків для: Тест Платник (Загальна система / Не ФОП)
+23:03:48.703 [main] INFO  TaxCalculator - Загальна сума податків: 11500.00 грн (1 записів)
 ]]></system-out>
   </testcase>
   <testcase name="saveAllReports_createsBothFiles(Path)" classname="com.taxcalc.service.ServiceCoverageTest" time="0.001">
-    <system-out><![CDATA[22:39:25.729 [main] INFO  TaxCalculator - Текстовий звіт збережено: /var/folders/bp/ln6xfqzx79zb1_jbg3mwtr000000gn/T/junit777679545245998883/tax_report_1234567899_2026-05-17.txt
-22:39:25.729 [main] INFO  TaxCalculator - CSV-звіт збережено: /var/folders/bp/ln6xfqzx79zb1_jbg3mwtr000000gn/T/junit777679545245998883/tax_report_1234567899_2026-05-17.csv
+    <system-out><![CDATA[23:03:48.704 [main] INFO  TaxCalculator - Текстовий звіт збережено: /var/folders/bp/ln6xfqzx79zb1_jbg3mwtr000000gn/T/junit2682991667280514688/tax_report_1234567899_2026-05-17.txt
+23:03:48.704 [main] INFO  TaxCalculator - CSV-звіт збережено: /var/folders/bp/ln6xfqzx79zb1_jbg3mwtr000000gn/T/junit2682991667280514688/tax_report_1234567899_2026-05-17.csv
 ]]></system-out>
   </testcase>
   <testcase name="fopValidator_legalServices_forbidden" classname="com.taxcalc.service.ServiceCoverageTest" time="0.0"/>
   <testcase name="generateCsvReport_withMultipleSummaries_hasSeparators" classname="com.taxcalc.service.ServiceCoverageTest" time="0.0"/>
-  <testcase name="calculateTaxes_fopGroup1_correctFixedTax" classname="com.taxcalc.service.ServiceCoverageTest" time="0.0">
-    <system-out><![CDATA[22:39:25.730 [main] INFO  TaxCalculator - Розрахунок податків для: Тест Платник (1-а група ФОП)
-22:39:25.730 [main] INFO  TaxCalculator - Загальна сума податків: 302.00 грн (1 записів)
+  <testcase name="calculateTaxes_fopGroup1_correctFixedTax" classname="com.taxcalc.service.ServiceCoverageTest" time="0.001">
+    <system-out><![CDATA[23:03:48.705 [main] INFO  TaxCalculator - Розрахунок податків для: Тест Платник (1-а група ФОП)
+23:03:48.706 [main] INFO  TaxCalculator - Загальна сума податків: 302.00 грн (1 записів)
 ]]></system-out>
   </testcase>
   <testcase name="fopValidator_education_allowed" classname="com.taxcalc.service.ServiceCoverageTest" time="0.0"/>

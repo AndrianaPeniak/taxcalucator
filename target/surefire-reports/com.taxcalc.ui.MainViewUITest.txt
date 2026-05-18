@@ -1,16 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.taxcalc.ui.MainViewUITest
 -------------------------------------------------------------------------------
-Tests run: 18, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 29.18 s <<< FAILURE! -- in com.taxcalc.ui.MainViewUITest
-com.taxcalc.ui.MainViewUITest.deletePayer_withPayer_callsServiceAndRefreshes(FxRobot) -- Time elapsed: 1.266 s <<< ERROR!
-org.testfx.api.FxRobotException: the query "Так" returned no nodes.
-	at org.testfx.api.FxRobot.queryVisibleNode(FxRobot.java:949)
-	at org.testfx.api.FxRobot.pointOfVisibleNode(FxRobot.java:922)
-	at org.testfx.api.FxRobot.clickOn(FxRobot.java:630)
-	at org.testfx.api.FxRobot.clickOn(FxRobot.java:59)
-	at org.testfx.api.FxRobotInterface.clickOn(FxRobotInterface.java:639)
-	at com.taxcalc/com.taxcalc.ui.MainViewUITest.deletePayer_withPayer_callsServiceAndRefreshes(MainViewUiTest.java:293)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 28.05 s -- in com.taxcalc.ui.MainViewUITest
