@@ -33,8 +33,6 @@ class PayerDialogUITest {
         stage.show();
     }
 
-    // --- Ініціальний стан ---
-
     @Test
     void initialState_fieldsAreEmpty(FxRobot robot) {
         verifyThat("#tfFullName", hasText(""));
@@ -58,8 +56,6 @@ class PayerDialogUITest {
         CheckBox cb = robot.lookup("#cbExempt").queryAs(CheckBox.class);
         assertFalse(cb.isSelected());
     }
-
-    // --- Заповнення форми ---
 
     @Test
     void fillValidPayer_saveSucceeds(FxRobot robot) {
@@ -108,8 +104,6 @@ class PayerDialogUITest {
         assertEquals(FopGroup.GROUP_3, controller.getPayer().getFopGroup());
     }
 
-    // --- Редагування існуючого платника ---
-
     @Test
     void editExistingPayer_fieldsPrePopulated(FxRobot robot) {
         TaxPayer existing = new TaxPayer(
@@ -132,15 +126,14 @@ class PayerDialogUITest {
         existing.setId(7L);
         robot.interact(() -> controller.setPayer(existing));
 
-        // tripleClickOn виділяє весь текст у полі, потім write() замінює його
-        robot.clickOn("#tfFullName").eraseText(999).write("Нове Прізвище Іванович");
+        robot.clickOn("#tfFullName");
+        robot.interact(() -> ((TextField) robot.lookup("#tfFullName").query()).selectAll());
+        robot.write("Нове Прізвище Іванович");
         robot.clickOn("Зберегти");
 
         assertTrue(controller.isSaved());
         assertEquals("Нове Прізвище Іванович", controller.getPayer().getFullName());
     }
-
-    // --- Валідація: порожні поля ---
 
     @Test
     void saveWithEmptyFullName_showsWarning(FxRobot robot) {
@@ -159,8 +152,6 @@ class PayerDialogUITest {
         assertFalse(controller.isSaved());
         robot.clickOn("OK");
     }
-
-    // --- Валідація: формат ПІБ ---
 
     @Test
     void saveWithTwoWordName_showsWarning(FxRobot robot) {
@@ -182,8 +173,6 @@ class PayerDialogUITest {
         robot.clickOn("OK");
     }
 
-    // --- Валідація: формат ІПН ---
-
     @Test
     void saveWithNineDigitTaxId_showsWarning(FxRobot robot) {
         robot.clickOn("#tfFullName").write("Сидоренко Олена Михайлівна");
@@ -204,8 +193,6 @@ class PayerDialogUITest {
         robot.clickOn("OK");
     }
 
-    // --- Кнопка Скасувати ---
-
     @Test
     void cancelButton_notSaved(FxRobot robot) {
         robot.clickOn("#tfFullName").write("Будь Яке Імя");
@@ -215,8 +202,6 @@ class PayerDialogUITest {
         assertFalse(controller.isSaved());
         assertNull(controller.getPayer());
     }
-
-    // --- Граничні випадки ---
 
     @Test
     void saveWithHyphenatedName_succeeds(FxRobot robot) {
